@@ -65,7 +65,7 @@ HomeSpan网络日志页面本身包含三个部分：
   * 使用可选查询字符串 *refresh=N* 从浏览器调用 Web 日志将导致 Web 日志每 *N* 秒自动刷新一次浏览器。它通过向提供给浏览器的 HTML 添加 HTTP“刷新”响应标头来实现此目的。例如，*http<nolink>://homespan-4e8eb8504e59.local/myLog?refresh=10* 每 10 秒刷新一次浏览器中的 Web 日志页面。如果 *refresh* 设置为小于 1，或者查询字符串格式不正确，HomeSpan 将不会向 HTML 添加刷新响应标头，也不会发生刷新
   * HomeSpan 在解释来自浏览器的 Web 日志请求时不区分大小写。例如，*http<nolink>://homespan-4e8eb8504e59.local/MYLOG?REFRESH=10* 在上例中运行良好
  
-请参阅 [示例 19 - WebLog](Tutorials.md#示例-19---网页日志) 以获得演示使用 `homeSpan.enableWebLog()` 和 WEBLOG() 宏的教程草图。
+请参阅 [示例 16 - WebLog](Tutorials.md#示例-16---网页日志) 以获得演示使用 `homeSpan.enableWebLog()` 和 WEBLOG() 宏的教程草图。
 
 ## 自定义样式表（CSS）
 
