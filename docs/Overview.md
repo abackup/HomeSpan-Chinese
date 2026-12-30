@@ -240,7 +240,7 @@ new TableLamp(17);
 
 其中 17 指定连接到用于打开和关闭台灯的假设继电器的 ESP32 引脚号。
 
-下面完整介绍了我们完成的用于操作台灯的 HomeSpan 草图。请注意，它也可以在 Arduino IDE 中的 *文件→示例→HomeSpan→其他示例→TableLamp* 下使用。
+下面完整介绍了我们完成的用于操作台灯的 HomeSpan 草图。请注意，它也可以在 Arduino IDE 中的 [*文件→示例→HomeSpan→其他示例→TableLamp* ](../examples/Other%20Examples/TableLamp)下使用。
 
 ```C++
 /* HomeSpan Table Lamp 示例 */
