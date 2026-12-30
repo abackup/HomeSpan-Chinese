@@ -153,7 +153,7 @@ HomeSpan 包括以下文档：
 
 专为配合 HomeSpan 使用而设计的独立库。以下链接指向各自的存储库，其中包含完整的文档和示例：
 
-* [HomeSpan SpanCast](https://github.com/HomeSpan/SpanCast) —— 利用 ESP-NOW 技术，在 ESP32 设备之间实现点对点、双向通信。另请参阅“教程”（Tutorials）页面中的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例。
+* [HomeSpan SpanCast](https://github.com/HomeSpan/SpanCast) —— 利用 ESP-NOW 技术，在 ESP32 设备之间实现点对点、双向通信。另请参阅“教程”（Tutorials）页面中的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例
 
 # 外部资源
 
