@@ -173,7 +173,7 @@ HomeSpan 库通过在 Arduino 草图中包含 *HomeSpan.h* 来调用，如下所
    * 请注意，如果保存的值超过允许的最大字符数 (ssid=32; pwd=64)，则会被截断
    * :warning: 安全警告：此函数的目的是允许高级用户使用由 `setApFunction(func)` 指定的自定义接入点函数*动态*设置设备的 WiFi 凭据。不建议使用此函数将你的 WiFi SSID 和密码直接硬编码到你的草图中。相反，使用 HomeSpan 提供的更安全的方法之一，例如从 CLI 输入 "W"，或启动 HomeSpan 的接入点，来设置你的 WiFi 凭据，而无需将它们硬编码到你的草图中
 
-* `Span& setConnectionTimes(uint32_t minTime, uint32_t maxTime, uint8_t nSteps)`
+* `Span& setConnectionTimes(uint16_t minTime, uint16_t maxTime, uint8_t nSteps)`
   * 覆盖 HomeSpan 在尝试连接 WiFi 网络时增加等待时间的默认重复模式，其中
     * *minTime* - HomeSpan 首次尝试连接 WiFi 网络时等待的最短时间（以秒为单位）
     * *maxTime* - 如果第一次尝试失败，HomeSpan 将等待后续连接尝试的最长时间（以秒为单位）
@@ -197,7 +197,7 @@ HomeSpan 库通过在 Arduino 草图中包含 *HomeSpan.h* 来调用，如下所
 }
 ```
 
-* `Span& enableWiFiRescan(uint32_t iTime=1, uint32_t pTime=0, int thresh=3)`
+* `Span& enableWiFiRescan(uint16_t iTime=1, uint16_t pTime=0, int thresh=3)`
   * 当您将 HomeSpan 配置为连接到从多个接入点（例如网状网络）广播的 WiFi SSID 时，HomeSpan 将连接到该 SSID 中 RSSI 信号最强的接入点
   * 一旦连接，HomeSpan 将保持与该特定接入点的“连接”，除非它失去与网络的整体连接，或因其他原因故意断开连接，此时它将再次尝试重新连接广播原始 SSID 的最强接入点
   * 调用 `enableWiFiRescan()` 可使 HomeSpan 在正常运行期间进一步在后台优化 WiFi 连接，方法是定期重新扫描具有原始 SSID 的所有接入点，并在发现具有更强 RSSI 信号的接入点时自动执行断开连接/重新连接，其中
@@ -230,7 +230,11 @@ HomeSpan 库通过在 Arduino 草图中包含 *HomeSpan.h* 来调用，如下所
 
 * `boolean usingEthernet()`
   * returns true if Ethernet is being used, else false if WiFi is being used
-    
+   
+* `Span& setEthernetTimeout(uint16_t nSec)`
+  * enables an automatic failover that disables the Ethernet interface and switches to WiFi if an Ethernet connection has not been detected for *nSec* seconds
+  * timeout countdown starts as soon as this function is called, and is restarted any time the Ethernet connection is lost after being established or re-established
+
 * `Span& setPairCallback(void (*func)(boolean status))`
   * 设置可选的用户定义回调函数 *func*，在完成与控制器的配对（*status=true*）或与控制器的配对（*status=false*）后由 HomeSpan 调用
   * 此一次性调用 *func* 是为希望在设备首次配对或设备稍后取消配对时触发其他操作的用户提供的
