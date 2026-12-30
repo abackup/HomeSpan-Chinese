@@ -57,7 +57,9 @@ HomeSpan 利用 Arduino-ESP32 库的全局 `ETH` 对象来管理以太网连接�
 
 您无需在 HomeSpan 草图中添加任何内容来通知它您将使用以太网连接而不是 WiFi。相反，在启动时，如果 HomeSpan 检测到以太网接口设备已使用 `ETH.begin()` 正确_配置和初始化，HomeSpan 将自动切换到 “以太网模式”，并使用以太网而不是 WiFi 来进行与家庭网络之间的所有通信。请注意，以太网电缆本身不需要插入路由器即可让 HomeSpan 在启动过程中切换到“以太网模式”。
 
-但是，如果由于某种原因 HomeSpan 无法自动检测已配置的以太网接口，或者使用 `ETH.begin()` 对以太网接口的初始化是在主 Arduino `setup()` 函数之外完成的，则可以通过在 `homeSpan.begin()` 之前调用 `homeSpan.useEthernet()` 来强制 HomeSpan 使用以太网模式而不是 WiFi。
+However, if for some reason HomeSpan is not able to auto-detect an Ethernet interface has been configured, or initialization of your Ethernet interface using `ETH.begin()` is being done outside of the main Arduino `setup()` function, you can force HomeSpan into using Ethernet mode instead of WiFi by calling `homeSpan.useEthernet()` prior to `homeSpan.begin()`.
+
+In addition, you can have HomeSpan automatically failover from Ethernet to WiFi after a fixed period of time if an Ethernet connection is not found by calling `homeSpan.setEthernetTimeout()`.  This failover will trigger, for example, if you have enabled the Ethernet interface but the cable is not plugged into your router.
 
 #### 连接回调
 
