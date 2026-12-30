@@ -20,11 +20,11 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
 
 [^8266]:HomeSpan 无法在 ESP-8266 上运行，但 HomeSpan 的配套库 [SpanCast](https://github.com/HomeSpan/SpanCast) 完全支持将 ESP-8266 设备用作 HomeSpan 的远程传感器
 
-[^fail]:当前正式发布的 HomeSpan 在低于所列最低版本的任何 Arduino-ESP32 Core 中均无法编译。  不过，早期版本的 HomeSpan 可以在较早版本的 Core 中编译并运行。  每个发行版本对应的 [HomeSpan 分支](https://github.com/HomeSpan/HomeSpan/branches/all) 下的 README 文件均详细说明了该版本可使用的核心版本
+[^fail]:当前正式发布的 HomeSpan 在低于所列最低版本的任何 Arduino-ESP32 核心中均无法编译。  不过，早期版本的 HomeSpan 可以在较早版本的核心中编译并运行。  每个发行版本对应的 [HomeSpan 分支](https://github.com/HomeSpan/HomeSpan/branches/all) 下的 README 文件均详细说明了该版本可使用的核心版本
 
-[^tested]: 更高版本可能可以正常运行，但（目前）尚未经过测试。  请注意，HomeSpan *不* 支持使用 Arduino-ESP32 Core 的 alpha、beta 或预发布候选版本 - 仅对核心的正式发布版本进行测试。
+[^tested]: 更高版本可能可以正常运行，但（目前）尚未经过测试。  请注意，HomeSpan *不* 支持使用 Arduino-ESP32 核心的 alpha、beta 或预发布候选版本 - 仅对核心的正式发布版本进行测试。
 
-[^homehub]: Apple 的 HomeKit 架构[要求使用家庭中枢](https://support.apple.com/en-us/HT207057)（HomePod 或 Apple TV），才能确保所有 HomeKit 设备（包括基于 HomeSpan 的设备）完整、正常地运行。  ***不支持在没有家庭中枢的情况下使用 HomeSpan。***
+[^homehub]: Apple 的 HomeKit 架构要求[使用家庭中枢](https://support.apple.com/en-us/HT207057)（HomePod 或 Apple TV），才能确保所有 HomeKit 设备（包括基于 HomeSpan 的设备）完整、正常地运行。  ***不支持在没有家庭中枢的情况下使用 HomeSpan。***
 
 [^partition]: 此建议以配备 4MB 闪存的 ESP 设备为前提。  对于配备 8MB 或更多闪存的设备，可以选择任何至少提供 1.9MB APP 空间和 1.9MB OTA 空间（如使用 OTA）的分区方案
 
