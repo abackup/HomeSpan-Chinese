@@ -100,13 +100,13 @@ HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范�
 
 ### 一致性更新
 
-* **对“教程”页面中的所有示例进行了全面审查、测试和更新，以确保其符合 iOS 中 HomeKit 的重大变更。主要变更包括：**
+* **对教程页面中的所有示例进行了全面审查、测试和更新，以确保其符合 iOS 中 HomeKit 的重大变更。主要变更包括：**
   * “家庭” (Home) App 现在默认将包含多个配件 (Accessory) 的程序中的第一个配件视为“桥接器” (Bridge Accessory)；这意味着所有包含多个配件的程序都必须配置为“桥接器”。HomeSpan 现已更新：若程序包含多个配件但未配置为“桥接器”，系统将发出警告。
-  * “家庭” App 不再为配件磁贴 (Accessory Tiles) 创建默认名称，也不再将 `homeSpan.begin()` 第二个参数中指定的设备名称自动设为第一个配件的名称。此举大幅简化了配件（Accessory）的命名方式，但要求每个配件必须在其 `AccessoryInformation()` 服务中包含 `Name()` 特性（Characteristic）。
+  * “家庭” App 不再为配件磁贴创建默认名称，也不再将 `homeSpan.begin()` 第二个参数中指定的设备名称自动设为第一个配件的名称。此举大幅简化了配件的命名方式，但要求每个配件必须在其 `AccessoryInformation()` 服务中包含 `Name()` 特性。
 
 * **修复了 Arduino-ESP32 Core 4.0.0 中因从 IDF 5.x 迁移至 IDF 6.x 而导致的破坏性变更（Breaking Changes）**
   * 由于 IDF 6 将 Mbed TLS 库从 3.x 版本升级至 4.x 版本（后者不再提供通用的哈希函数），因此将代码中所有调用 Mbed TLS 库（IDF 内置）通用 SHA512 和 SHA256 哈希函数的地方，替换为了 Sodium 库中的等效函数。
-  * 对 RFControl、PWM、Pixel 和触摸传感器（Touch Sensor）的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
+  * 对 RFControl、PWM、Pixel 和触摸传感器的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
     * ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案[espressif/arduino-esp32#13182](https://github.com/espressif/arduino-esp32/pull/13182)。如果您的程序用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
 
 * ❗**最低 Core 版本要求更新**
