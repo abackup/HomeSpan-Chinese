@@ -2,9 +2,9 @@
 
 # 欢迎！
 
-欢迎使用 HomeSpan - 一个强大且极其易于使用的 Arduino 库，完全在 [Arduino IDE](http://www.arduino.cc) 内创建你自己的基于 [ESP32](https://www.espressif.com/en/products/modules/esp32) 的 HomeKit 设备。
+欢迎使用 HomeSpan - 这是一个稳定可靠且极其易用的 Arduino 库，用于创建自己的基于 [ESP32 的](https://www.espressif.com/en/products/modules/esp32) HomeKit 设备，整个开发过程均可在 [Arduino IDE](http://www.arduino.cc) 中完成。
 
-HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范版本 R2 ([HAP-R2](../master/docs/HAP-R2.pdf))，专为在 Arduino IDE 中运行的乐鑫 ESP32 微控制器设计。HomeSpan 通过家庭无线网络与 HomeKit 配对，无需任何外部网桥。通过 HomeSpan，你可以使用 ESP32 I/O 的全部功能来创建自定义控制软件和/或硬件，并能以 iPhone、iPad 或 Mac 上的“家庭”应用或 Siri 自动操作外部设备。
+HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器，提供了面向微控制器的 Apple HomeKit 配件协议规范第 R2 版 ([HAP-R2](../master/docs/HAP-R2.pdf) 的实现。  HomeSpan 可通过家庭 WiFi 网络直接与 HomeKit 配对，无需任何外部网桥或组件。  借助 HomeSpan，你可以充分利用 ESP32 的 I/O 功能，开发自定义控制软件和/或硬件，通过 iPhone、iPad 或 Mac 上的“家庭”App，或者使用 Siri 自动控制外部设备。)，专为在 Arduino IDE 中运行的乐鑫 ESP32 微控制器设计。HomeSpan 通过家庭无线网络与 HomeKit 配对，无需任何外部网桥。
 
 ### 要求
 
