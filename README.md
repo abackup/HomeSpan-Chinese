@@ -78,39 +78,39 @@ HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范�
 ### 新功能
 
 * **隆重推出 SpanCast！**
-* 这是 HomeSpan 的一个全新的独立配套库，利用 ESP-NOW 技术实现设备间的无缝点对点通信。
-* 相比 HomeSpan 现有的 **SpanPoint** 类，它具有显著优势，包括：
-* 全面支持 ESP32 *和* ESP8266 设备；
-* 更稳健的 WiFi 同步机制；
-* 提供更丰富的队列管理选项以及针对各设备的加密设置；
-* **最重要的一点是——用户无需了解任何设备的 MAC 地址，也无需在代码（sketch）中硬编码 MAC 地址！**
-* 详情及完整文档请参阅 HomeSpan 的 [SpanCast 仓库](https://github.com/HomeSpan/SpanCast)。
-* 此外，请查看新增的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，了解如何利用 **SpanCast** 创建一个连接至 HomeKit 的远程模拟空气质量传感器。
-* ❗注意：**SpanPoint** 在 HomeSpan 中已被标记为**弃用（deprecated）**，并将在未来的版本中从库中移除。请改用 **SpanCast**。
+  * 这是 HomeSpan 的一个全新的独立配套库，利用 ESP-NOW 技术实现设备间的无缝点对点通信。
+  * 相比 HomeSpan 现有的 **SpanPoint** 类，它具有显著优势，包括：
+    * 全面支持 ESP32 *和* ESP8266 设备；
+    * 更稳健的 WiFi 同步机制；
+    * 提供更丰富的队列管理选项以及针对各设备的加密设置；
+    * **最重要的一点是——用户无需了解任何设备的 MAC 地址，也无需在代码（sketch）中硬编码 MAC 地址！**
+  * 详情及完整文档请参阅 HomeSpan 的 [SpanCast 仓库](https://github.com/HomeSpan/SpanCast)。
+  * 此外，请查看新增的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，了解如何利用 **SpanCast** 创建一个连接至 HomeKit 的远程模拟空气质量传感器。
+  * ❗注意：**SpanPoint** 在 HomeSpan 中已被标记为**弃用（deprecated）**，并将在未来的版本中从库中移除。请改用 **SpanCast**。
 
 * **在 `SpanUserCommand()` 的第一种形式（即不包含用户自定义参数的版本）中，新增了对“支持变量捕获”的内联 Lambda 函数的支持。**
-* 其他 HomeSpan 回调函数（包括 `SpanUserCommand()` 的第二种形式，即包含用户自定义参数的版本）此前已支持 Lambda 函数，但此前均不支持变量捕获。
-* 现在可以通过 `this` 指针捕获对象，并在函数内部引用该对象的成员。
-* 示例：`new SpanUserCommand('N',"<name> - rename NeoPixel",[this](const char *buf){cfgName.setString(buf+1);});`
-* 详情请参阅 [API 参考文档](docs/Reference.md)。
+  * 其他 HomeSpan 回调函数（包括 `SpanUserCommand()` 的第二种形式，即包含用户自定义参数的版本）此前已支持 Lambda 函数，但此前均不支持变量捕获。
+  * 现在可以通过 `this` 指针捕获对象，并在函数内部引用该对象的成员。
+  * 示例：`new SpanUserCommand('N',"<name> - rename NeoPixel",[this](const char *buf){cfgName.setString(buf+1);});`
+  * 详情请参阅 [API 参考文档](docs/Reference.md)。
 
 * **新增以太网 (Ethernet) 转 WiFi 的自动故障转移机制。**
-* 新增了可选的 `homeSpan` 方法 `setEthernetTimeout()`。当以太网处于启用状态，但若在指定时间内未检测到网络连接（例如网线未连接）时，该机制会自动禁用以太网接口并切换至 WiFi。
-* 详情请参阅 [API 参考文档](docs/Reference.md)。
+  * 新增了可选的 `homeSpan` 方法 `setEthernetTimeout()`。当以太网处于启用状态，但若在指定时间内未检测到网络连接（例如网线未连接）时，该机制会自动禁用以太网接口并切换至 WiFi。
+  * 详情请参阅 [API 参考文档](docs/Reference.md)。
 
 ### 一致性更新
 
 * **对“教程”页面中的所有示例进行了全面审查、测试和更新，以确保其符合 iOS 中 HomeKit 的重大变更。主要变更包括：**
-* “家庭” (Home) App 现在默认将包含多个配件 (Accessory) 的程序中的第一个配件视为“桥接器” (Bridge Accessory)；这意味着所有包含多个配件的程序都必须配置为“桥接器”。HomeSpan 现已更新：若程序包含多个配件但未配置为“桥接器”，系统将发出警告。
-* “家庭” App 不再为配件磁贴 (Accessory Tiles) 创建默认名称，也不再将 `homeSpan.begin()` 第二个参数中指定的设备名称自动设为第一个配件的名称。此举大幅简化了配件（Accessory）的命名方式，但要求每个配件必须在其 `AccessoryInformation()` 服务中包含 `Name()` 特性（Characteristic）。
+  * “家庭” (Home) App 现在默认将包含多个配件 (Accessory) 的程序中的第一个配件视为“桥接器” (Bridge Accessory)；这意味着所有包含多个配件的程序都必须配置为“桥接器”。HomeSpan 现已更新：若程序包含多个配件但未配置为“桥接器”，系统将发出警告。
+  * “家庭” App 不再为配件磁贴 (Accessory Tiles) 创建默认名称，也不再将 `homeSpan.begin()` 第二个参数中指定的设备名称自动设为第一个配件的名称。此举大幅简化了配件（Accessory）的命名方式，但要求每个配件必须在其 `AccessoryInformation()` 服务中包含 `Name()` 特性（Characteristic）。
 
 * **修复了 Arduino-ESP32 Core 4.0.0 中因从 IDF 5.x 迁移至 IDF 6.x 而导致的破坏性变更（Breaking Changes）**
-* 由于 IDF 6 将 Mbed TLS 库从 3.x 版本升级至 4.x 版本（后者不再提供通用的哈希函数），因此将代码中所有调用 Mbed TLS 库（IDF 内置）通用 SHA512 和 SHA256 哈希函数的地方，替换为了 Sodium 库中的等效函数。
-* 对 RFControl、PWM、Pixel 和触摸传感器（Touch Sensor）的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
-* ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案（PR：https://github.com/espressif/arduino-esp32/pull/13182）。如果您的程序（Sketch）用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
+  * 由于 IDF 6 将 Mbed TLS 库从 3.x 版本升级至 4.x 版本（后者不再提供通用的哈希函数），因此将代码中所有调用 Mbed TLS 库（IDF 内置）通用 SHA512 和 SHA256 哈希函数的地方，替换为了 Sodium 库中的等效函数。
+  * 对 RFControl、PWM、Pixel 和触摸传感器（Touch Sensor）的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
+  * ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案（PR：https://github.com/espressif/arduino-esp32/pull/13182）。如果您的程序（Sketch）用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
 
 * ❗**最低 Core 版本要求更新**
-* 请注意，HomeSpan 2.1.9 要求使用 Arduino-ESP32 Core 3.3.9 或更高版本。
+  * 请注意，HomeSpan 2.1.9 要求使用 Arduino-ESP32 Core 3.3.9 或更高版本。
 
 有关此版本中包含的所有更改和错误修复的详细信息，请参阅 [发布](https://github.com/HomeSpan/HomeSpan/releases) 更新。
 
