@@ -10,15 +10,15 @@ HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范�
 
 |组件 | 要求 | 参见注释 |
 |---|:---:|:---:|
-|当前 HomeSpan 生产版本 | **2.1.8** | - |
+|当前 HomeSpan 生产版本 | **2.1.9** | - |
 |支持的芯片 | **ESP32、S2、S3、C3 、C5和 C6** | [^8266] |
-|最低要求 [Arduino-ESP32 核心](https://github.com/espressif/arduino-esp32) | **3.3.0** | [^fail] |
-|最新核心已使用 HomeSpan 进行全面测试 | **3.3.8** | [^tested] |
+|最低要求 [Arduino-ESP32 核心](https://github.com/espressif/arduino-esp32) | **3.3.9** | [^fail] |
+|最新核心已使用 HomeSpan 进行全面测试 | **4.0.0** | [^tested] |
 |最小 Flash 分区大小 | **1.9MB** | - |
 |推荐分区方案 | **最小 SPIFFS（1.9MB APP，带 OTA）** | [^partition] |
 | HomeKit 中心 | **HomePod 或 Apple TV** | [^homehub] |
 
-[^8266]:HomeSpan 无法在 ESP-8266 上运行，但 ESP-8266 可以与 HomeSpan 的 SpanPoint 功能配合使用，用作远程传感器。
+[^8266]:HomeSpan 无法在 ESP-8266 上运行；不过，HomeSpan 的配套库 [SpanCast](https://github.com/HomeSpan/SpanCast) 确实提供了全面支持，允许 ESP-8266 设备作为远程传感器供 HomeSpan 使用。
 
 [^fail]: HomeSpan 的当前正式版无法在任何低于最低要求版本的 Arduino-ESP32 核心版本下编译。不过，HomeSpan 的早期版本可以在更早版本的 Arduino-ESP32 核心版本下编译和运行。每个版本的 [HomeSpan 分支](https://github.com/HomeSpan/HomeSpan/branches/all) 下的 README 文件详细说明了该版本可以使用哪个核心版本。
 
@@ -56,7 +56,7 @@ HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范�
 - 集成对 ESP32 片上远程控制外设的访问，可轻松生成红外和射频信号
 - 控制单线和双线可寻址 RGB 和 RGBW LED 和 LED 灯带的专用类
 - 专门用于控制步进电机的类，可以在后台平稳运行，而不会干扰 HomeSpan 设备
-- 使用 ESP-NOW 在 ESP32 设备之间实现点对点通信的专用类
+- 专用配套库，支持在 ESP32 设备之间通过 ESP-NOW 实现无缝的点对点通信
 - 用于用户定义的日志消息的集成网络日志
 - 带有大量注释的教程示例，将带你体验从 HomeSpan 的基础知识到高级 HomeKit 主题
 - 展示 HomeSpan 实现的其他示例和项目
@@ -152,7 +152,6 @@ HomeSpan 包括以下文档：
 - [HomeSpan 射频控制](docs/RMT.md) - 使用 ESP32 的片载 RMT 外设，轻松生成射频和红外遥控信号
 - [HomeSpan 灯带](docs/Pixels.md) - 可寻址的单线和双线 RGB 和 RGBW LED 和 LED 灯带的集成控制
 - [HomeSpan 控制步进电机](docs/Stepper.md) - 步进电机集成控制，包括 PWM 微步进
-- [HomeSpan Span 热点](docs/NOW.md) - 使用 ESP-NOW 促进 ESP32 设备之间的点对点双向通信
 - [HomeSpan 电视服务](docs/TVServices.md) - 如何使用 HomeKit 未记录的电视服务和特性
 - [HomeSpan 消息日志记录](docs/Logging.md) - 如何生成在 Arduino 串行监视器上显示的日志消息，以及可选地发布到集成的网络日志页面
 - [HomeSpan TLV8 特性](docs/TLV8.md) - 用于创建 TLV8 对象以与基于 TLV8 的特性一起使用的类和方法
@@ -163,6 +162,12 @@ HomeSpan 包括以下文档：
 - [HomeSpan 推荐示例](https://github.com/abackup/HomeSpanReferenceSketches-Chinese) - 一系列独立的参考示例，展示了一些更复杂的 HomeKit 服务，如恒温器和灌溉系统
 
 请注意，所有文档都是受版本控制的，并与每个分支相关联。*master* 分支通常指向最新版本。当可用时，该 *dev* 分支将包含正在开发的代码。
+
+### 配套库
+
+专为配合 HomeSpan 使用而设计的独立库。以下链接指向各自的存储库，其中包含完整的文档和示例：
+
+* [HomeSpan SpanCast](https://github.com/HomeSpan/SpanCast) —— 利用 ESP-NOW 技术，在 ESP32 设备之间实现点对点、双向通信。另请参阅“教程”（Tutorials）页面中的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例。
 
 # 外部资源
 
