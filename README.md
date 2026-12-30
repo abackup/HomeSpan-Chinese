@@ -107,7 +107,7 @@ HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范�
 * **修复了 Arduino-ESP32 Core 4.0.0 中因从 IDF 5.x 迁移至 IDF 6.x 而导致的破坏性变更（Breaking Changes）**
   * 由于 IDF 6 将 Mbed TLS 库从 3.x 版本升级至 4.x 版本（后者不再提供通用的哈希函数），因此将代码中所有调用 Mbed TLS 库（IDF 内置）通用 SHA512 和 SHA256 哈希函数的地方，替换为了 Sodium 库中的等效函数。
   * 对 RFControl、PWM、Pixel 和触摸传感器（Touch Sensor）的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
-    * ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案[espressif/arduino-esp32#13182](https://github.com/espressif/arduino-esp32/pull/13182)。如果您的程序（Sketch）用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
+    * ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案[espressif/arduino-esp32#13182](https://github.com/espressif/arduino-esp32/pull/13182)。如果您的程序用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
 
 * ❗**最低 Core 版本要求更新**
   * 请注意，HomeSpan 2.1.9 要求使用 Arduino-ESP32 Core 3.3.9 或更高版本。
