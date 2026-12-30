@@ -73,58 +73,44 @@ HomeSpan 实现了以微控制器为中心的 Apple HomeKit 附件协议规范�
   - 启动无线网络接入点
 - 独立、详细的最终用户指南
 
-## ❗最新更新 - HomeSpan 2.1.8（2026 年4 月 26 日）
- 
- ### 新功能
+## ❗最新更新 - HomeSpan 2.1.9（2026年12月27日）
 
-* **更新了 HomeSpan 状态逻辑和功能，以改进诊断**
-  * 新增 *HS_STATUS* 枚举类型 **HS_CONNECTED**
-    * 反映 HomeSpan 已连接到 WiFi 或以太网、已与 HomeKit 配对，并且与 HomeKit 保持一个或多个安全连接的完整运行状态
-    * 在此状态下，状态 LED 常亮
-  * 修改了 *HS_STATUS* 枚举类型 **HS_PAIRED**
-    * 反映 HomeSpan 已连接到 WiFi 或以太网、已与 HomeKit 配对，但尚未与 HomeKit 建立任何安全连接的潜在“无响应”状态
-    * 在此状态下，状态 LED 反向双闪
-  * 新增 `std::pair<HS_STATUS,uint32_t> homeSpan.getStatus()` 方法
-    * 返回包含以下内容的 *std::pair*：
-      * 当前 HomeSpan 状态（*HS_STATUS* 枚举类型）
-      * 自 HomeSpan 首次变为该状态以来的持续时间（以秒为单位）
-    * 此线程安全方法允许用户从主 `loop()` 循环中主动轮询 HomeSpan 状态和持续时间，作为使用 `homeSpan.setStatusCallback()`（仅在 HomeSpan 状态更改时调用）的替代方案
-  * 新增 `void homeSpan.resetStatusDuration()` 方法
-    * 此线程安全方法允许用户将当前 HomeSpan 状态持续时间重置为零
-  * 完全重写 HomeSpan 状态文档
-    * 演示如何使用上述新方法
-    * 提供示例，说明如果设备长时间失去安全的 HomeKit 连接，如何使用 `homeSpan.getStatus()` 重启 HomeSpan
-    * 添加表格，以图形方式显示每个 HomeSpan 状态的所有状态 LED 指示灯模式
-    * 在 HomeSpan 主 README.md 页面中添加指向此文档的直接链接
-  * 有关详细信息，请参阅[HomeSpan 状态和状态 LED](docs/HS_STATUS.md)。
+### 新功能
 
-* **Web 日志输出改进**
-  * 新增**客户端连接表**（输出类似于 's' CLI 命令）
-    * 用于诊断 HomeSpan 是否与 HomeKit 建立了任何活动的安全连接
-  * 添加了描述性类名，以便与自定义样式表一起使用
-    * *body* - 背景和标题文本（为了向后兼容，可以使用 *bod1*）
-    * *infoTable* - 提供设备常规信息的顶部表格（为了向后兼容，可以使用 *tab1*）
-    * *clientTable* - 新增的列出所有活动客户端连接的表格（为了向后兼容，可以使用 *tab2*）
-    * *logTable* - 列出所有单独的 Web 日志条目的底部表格（为了向后兼容，也可以使用 *tab2*）
-  * 有关详细信息，请参阅[消息日志](docs/Logging.md)。
- 
-* **新增了从程序中以编程方式检索 Base64 编码的配对数据的功能**
-  * 新增了以下两个方法：
-    * `const char* homeSpan.getPairingInfo(char **buf)`
-      * 为 *buf* 分配内存，并填充 HomeSpan 的设备配对数据
-      * 返回 *buf*，不再需要时必须使用 `free(buf)` 释放内存
-    * `const char* Controller::getPairingInfo(char **buf)`
-      * 为 *buf* 分配内存，并填充 Controller 的配对数据
-      * 返回 *buf*，不再需要时必须使用 `free(buf)` 释放内存
-  * 使用这些方法可以复制克隆设备所需的“P”CLI 命令提供的完全相同的配件和控制器配对数据
-  * 有关这些方法和克隆的详细信息，请参阅[API 参考](docs/Reference.md)。[配对数据](docs/Cloning.md)页面提供了完整的示例
+* **隆重推出 SpanCast！**
+* 这是 HomeSpan 的一个全新的独立配套库，利用 ESP-NOW 技术实现设备间的无缝点对点通信。
+* 相比 HomeSpan 现有的 **SpanPoint** 类，它具有显著优势，包括：
+* 全面支持 ESP32 *和* ESP8266 设备；
+* 更稳健的 WiFi 同步机制；
+* 提供更丰富的队列管理选项以及针对各设备的加密设置；
+* **最重要的一点是——用户无需了解任何设备的 MAC 地址，也无需在代码（sketch）中硬编码 MAC 地址！**
+* 详情及完整文档请参阅 HomeSpan 的 [SpanCast 仓库](https://github.com/HomeSpan/SpanCast)。
+* 此外，请查看新增的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，了解如何利用 **SpanCast** 创建一个连接至 HomeKit 的远程模拟空气质量传感器。
+* ❗注意：**SpanPoint** 在 HomeSpan 中已被标记为**弃用（deprecated）**，并将在未来的版本中从库中移除。请改用 **SpanCast**。
 
-* **新增 `boolean homeSpan.usingEthernet()` 方法**
-  * 如果正在使用以太网接口，则返回 true；如果正在使用 WiFi，则返回 false
-* **新增 `homeSpan.setControlTimes(uint32_t comTime, uint32_t resTime)` 方法**
-  * 允许用户自定义控制按钮触发命令模式或恢复出厂设置所需的按住时间
-* **将 `setVal()` 的超出范围警告重定向到 WEBLOG 而不是 LOG0，以便这些警告同时显示在串口监视器和 Web 日志中**
-* **更新 `CUSTOM_CHAR()` 逻辑，以便根据宏中指定的范围和名称自动设置 HAP 范围和 HAP 描述**
+* **在 `SpanUserCommand()` 的第一种形式（即不包含用户自定义参数的版本）中，新增了对“支持变量捕获”的内联 Lambda 函数的支持。**
+* 其他 HomeSpan 回调函数（包括 `SpanUserCommand()` 的第二种形式，即包含用户自定义参数的版本）此前已支持 Lambda 函数，但此前均不支持变量捕获。
+* 现在可以通过 `this` 指针捕获对象，并在函数内部引用该对象的成员。
+* 示例：`new SpanUserCommand('N',"<name> - rename NeoPixel",[this](const char *buf){cfgName.setString(buf+1);});`
+* 详情请参阅 [API 参考文档](docs/Reference.md)。
+
+* **新增以太网 (Ethernet) 转 WiFi 的自动故障转移机制。**
+* 新增了可选的 `homeSpan` 方法 `setEthernetTimeout()`。当以太网处于启用状态，但若在指定时间内未检测到网络连接（例如网线未连接）时，该机制会自动禁用以太网接口并切换至 WiFi。
+* 详情请参阅 [API 参考文档](docs/Reference.md)。
+
+### 一致性更新
+
+* **对“教程”页面中的所有示例进行了全面审查、测试和更新，以确保其符合 iOS 中 HomeKit 的重大变更。主要变更包括：**
+* “家庭” (Home) App 现在默认将包含多个配件 (Accessory) 的程序中的第一个配件视为“桥接器” (Bridge Accessory)；这意味着所有包含多个配件的程序都必须配置为“桥接器”。HomeSpan 现已更新：若程序包含多个配件但未配置为“桥接器”，系统将发出警告。
+* “家庭” App 不再为配件磁贴 (Accessory Tiles) 创建默认名称，也不再将 `homeSpan.begin()` 第二个参数中指定的设备名称自动设为第一个配件的名称。此举大幅简化了配件（Accessory）的命名方式，但要求每个配件必须在其 `AccessoryInformation()` 服务中包含 `Name()` 特性（Characteristic）。
+
+* **修复了 Arduino-ESP32 Core 4.0.0 中因从 IDF 5.x 迁移至 IDF 6.x 而导致的破坏性变更（Breaking Changes）**
+* 由于 IDF 6 将 Mbed TLS 库从 3.x 版本升级至 4.x 版本（后者不再提供通用的哈希函数），因此将代码中所有调用 Mbed TLS 库（IDF 内置）通用 SHA512 和 SHA256 哈希函数的地方，替换为了 Sodium 库中的等效函数。
+* 对 RFControl、PWM、Pixel 和触摸传感器（Touch Sensor）的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
+* ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案（PR：https://github.com/espressif/arduino-esp32/pull/13182）。如果您的程序（Sketch）用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
+
+* ❗**最低 Core 版本要求更新**
+* 请注意，HomeSpan 2.1.9 要求使用 Arduino-ESP32 Core 3.3.9 或更高版本。
 
 有关此版本中包含的所有更改和错误修复的详细信息，请参阅 [发布](https://github.com/HomeSpan/HomeSpan/releases) 更新。
 
