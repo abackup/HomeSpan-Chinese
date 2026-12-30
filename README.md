@@ -28,89 +28,89 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
 
 [^partition]: 此建议以配备 4MB 闪存的 ESP 设备为前提。  对于配备 8MB 或更多闪存的设备，可以选择任何至少提供 1.9MB APP 空间和 1.9MB OTA 空间（如使用 OTA）的分区方案
 
-### HomeSpan 亮点
+### HomeSpan 主要特点
 
 - 提供自然、直观且**非常**易于使用的框架
-- 利用独特*以服务为中心*的方法创建 HomeKit 设备
+- 采用独特*以服务为中心*的方法创建 HomeKit 设备
 - 充分利用广受欢迎的 Arduino IDE
 - 完全符合 HAP-R2 标准
 - 数十种集成 HomeKit 服务
 - 支持附件模式和桥接模式
-- 支持通过与设置码或二维码配对
-- 支持与家庭无线网络和以太网连接
-- 支持 IPv4 和 IPv6 地址的双栈使用
+- 支持使用设置码或二维码配对
+- 支持通过同 WiFi和以太网连接
+- 支持 IPv4 和 IPv6 地址的双协议栈
 
-### 针对 HomeSpan 开发人员
+### 面向 HomeSpan 开发者
 
-- Arduino 串行监视器的广泛使用
+- 充分利用 Arduino 串口监视器
   - 实时、易于理解的诊断
-  - 对每个底层 HomeKit 操作、数据请求和数据响应完全透明
-  - 具有各种信息、调试和配置命令的命令行界面
+  - 完整呈现底层的每一项 HomeKit 操作、数据请求和数据响应
+  - 提供包含多种信息查询、调试和配置命令的命令行接口
 - 内置数据库验证，确保配置满足所有 HAP 要求
-- 利用 ESP32 的 16 通道 PWM 外设的专用类，可轻松控制：
-  - LED 亮度（包括自动淡化）
-  - 伺服电机
+- 提供利用 ESP32 的 16 通道 PWM 外设的专用类，便于控制：
+  - LED 亮度（包括自动渐变）
+  - 舵机
 - 集成按钮和拨动开关功能，支持单击、双击和长按：
   - 将 ESP32 引脚连接到地或 VCC 的物理按钮
   - 连接到 ESP32 引脚的触摸板/传感器（用于支持触摸板的 ESP32 设备）
-- 集成对 ESP32 片上远程控制外设的访问，可轻松生成红外和射频信号
-- 控制单线和双线可寻址 RGB 和 RGBW LED 和 LED 灯带的专用类
-- 专门用于控制步进电机的类，可以在后台平稳运行，而不会干扰 HomeSpan 设备
-- 专用配套库，支持在 ESP32 设备之间通过 ESP-NOW 实现无缝的点对点通信
-- 用于用户定义的日志消息的集成网络日志
-- 带有大量注释的教程示例，将带你体验从 HomeSpan 的基础知识到高级 HomeKit 主题
-- 展示 HomeSpan 实现的其他示例和项目
-- 一套完整的文档，全面解释了 HomeSpan 的各种 API
+- 集成对 ESP32 片上遥控外设的访问功能，便于生成红外（IR）和射频（RF）信号
+- 提供用于控制单线和双线可寻址 RGB LED 及 LED 灯带的专用类
+- 提供用于控制步进电机的专用类，使其能够在后台平稳运行而不影响 HomeSpan
+- 提供专用配套库，借助 ESP-NOW 实现 ESP32 设备之间无缝的点对点通信
+- 集成 Web 日志功能，用于记录用户自定义日志消息
+- 提供带有大量注释的教程示例程序，涵盖 HomeSpan 基础知识至 HomeKit 高级主题
+- 提供其他示例和项目，展示 HomeSpan 的实际应用
+- 提供完整的文档，详细介绍 HomeSpan API 的各个方面
 
-### 针对 HomeSpan 终端用户
+### 面向 HomeSpan 最终用户
 
-- 嵌入式无线网络接入点和网络界面，允许最终用户（非开发人员）：
-  - 使用自己的家庭无线凭据设置 HomeSpan
+- 内置 WiFi 接入点和 Web 界面，使最终用户（非开发者）能够：
+  - 使用自己的家庭 WiFi 凭据配置 Homespan
   - 创建自己的 HomeKit 配对设置代码
-- 状态指示灯和控制按钮，允许最终用户：
+- 提供状态 LED 和控制按钮，使最终用户能够：
   - 强制解除设备与 HomeKit 的配对
-  - 执行恢复出厂设置
-  - 启动无线网络接入点
+  - 恢复出厂设置
+  - 启动 WiFi 接入点
 - 独立、详细的最终用户指南
 
-## ❗最新更新 - HomeSpan 2.1.9（2026年12月27日）
+## ❗最新更新 - HomeSpan 2.1.9 (2026年12月27日)
 
 ### 新功能
 
 * **隆重推出 SpanCast！**
-  * 这是 HomeSpan 的一个全新的独立配套库，利用 ESP-NOW 技术实现设备间的无缝点对点通信。
-  * 相比 HomeSpan 现有的 **SpanPoint** 类，它具有显著优势，包括：
-    * 全面支持 ESP32 *和* ESP8266 设备；
-    * 更稳健的 WiFi 同步机制；
-    * 提供更丰富的队列管理选项以及针对各设备的加密设置；
-    * **最重要的一点是——用户无需了解任何设备的 MAC 地址，也无需在代码（sketch）中硬编码 MAC 地址！**
-  * 详情及完整文档请参阅 HomeSpan 的 [SpanCast 仓库](https://github.com/HomeSpan/SpanCast)。
-  * 此外，请查看新增的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，了解如何利用 **SpanCast** 创建一个连接至 HomeKit 的远程模拟空气质量传感器。
-  * ❗注意：**SpanPoint** 在 HomeSpan 中已被标记为**弃用（deprecated）**，并将在未来的版本中从库中移除。请改用 **SpanCast**。
-
-* **在 `SpanUserCommand()` 的第一种形式（即不包含用户自定义参数的版本）中，新增了对“支持变量捕获”的内联 Lambda 函数的支持。**
-  * 其他 HomeSpan 回调函数（包括 `SpanUserCommand()` 的第二种形式，即包含用户自定义参数的版本）此前已支持 Lambda 函数，但此前均不支持变量捕获。
-  * 现在可以通过 `this` 指针捕获对象，并在函数内部引用该对象的成员。
+  * HomeSpan 的全新独立配套库，使用 ESP-NOW 在设备之间实现无缝的点对点通信
+  * 与 HomeSpan 现有的 **SpanPoint** 类相比具有显著优势，包括：
+    * 完全支持 ESP32 *和* ESP8266 设备
+    * 更可靠的 WiFi 同步机制
+    * 更多队列管理和单设备加密设置选项
+    * **最重要的是 --- 用户*无需*知道任何设备的 MAC 地址，也无需在任何示例程序中硬编码 MAC 地址！**
+  * 有关详细信息和完整文档，请参阅 HomeSpan 的 [SpanCast 代码仓库](https://github.com/HomeSpan/SpanCast)
+  * 另请参阅新的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，该示例演示如何使用 **SpanCast** 创建与 HomeKit 相连的远程模拟空气质量传感器
+  * ❗请注意，**SpanPoint** 现已在 HomeSpan 中标记为**弃用**，并将在未来的版本中从库中移除。  请改用 **SpanCast**
+  
+* **新增在第一种形式的 `SpanUserCommand()`（不包含用户自定义参数的形式）中使用*带变量捕获*的内联 Lambda 函数的能力**
+  * 其他 HomeSpan 回调函数，包括第二种形式的 `SpanUserCommand()`（包含用户自定义参数的形式），一直都允许使用 Lambda 函数，但*不支持*任何变量捕获
+  * 允许通过 `this` 指针捕获对象，并随后引用对象成员
   * 示例：`new SpanUserCommand('N',"<name> - rename NeoPixel",[this](const char *buf){cfgName.setString(buf+1);});`
-  * 详情请参阅 [API 参考文档](docs/Reference.md)。
+  * 详细信息请参阅 [API 参考](docs/Reference.md)
 
-* **新增以太网 (Ethernet) 转 WiFi 的自动故障转移机制。**
-  * 新增了可选的 `homeSpan` 方法 `setEthernetTimeout()`。当以太网处于启用状态，但若在指定时间内未检测到网络连接（例如网线未连接）时，该机制会自动禁用以太网接口并切换至 WiFi。
-  * 详情请参阅 [API 参考文档](docs/Reference.md)。
+* **新增以太网 → WiFi 自动故障切换机制**
+  * 新增可选的 *homeSpan* 方法 `setEthernetTimeout()`，如果正在使用以太网，但在指定时间内未检测到网络连接（例如网线未连接），该方法将自动禁用以太网接口并切换至 WiFi
+  * 详细信息请参阅 [API 参考](docs/Reference.md)
 
-### 一致性更新
+### 规范符合性更新
 
-* **对教程页面中的所有示例进行了全面审查、测试和更新，以确保其符合 iOS 中 HomeKit 的重大变更。主要变更包括：**
-  * “家庭” (Home) App 现在默认将包含多个配件 (Accessory) 的程序中的第一个配件视为“桥接器” (Bridge Accessory)；这意味着所有包含多个配件的程序都必须配置为“桥接器”。HomeSpan 现已更新：若程序包含多个配件但未配置为“桥接器”，系统将发出警告。
-  * “家庭” App 不再为配件磁贴创建默认名称，也不再将 `homeSpan.begin()` 第二个参数中指定的设备名称自动设为第一个配件的名称。此举大幅简化了配件的命名方式，但要求每个配件必须在其 `AccessoryInformation()` 服务中包含 `Name()` 特性。
+* **审查、测试并更新了教程页面上的每一个示例，以确保符合 iOS 27 中 HomeKit 的重大变更。值得注意的变更包括：**
+  * “家庭”App 现在默认将任何包含多个配件的示例程序中的第一个配件视为网桥配件，这意味着所有多配件示例程序都必须配置为网桥。  HomeSpan 已更新：如果示例程序包含多个配件却未配置为网桥，将发出警告
+  * “家庭”App 不再为配件卡片创建任何默认名称，也不再将 `homeSpan.begin()` 的第二个参数中指定的设备名称复制为第一个配件的名称。  这大大简化了配件命名，但要求每个配件都包含 `Name()` 特征，并将其置于 `AccessoryInformation()` 服务中
 
-* **修复了 Arduino-ESP32 Core 4.0.0 中因从 IDF 5.x 迁移至 IDF 6.x 而导致的破坏性变更（Breaking Changes）**
-  * 由于 IDF 6 将 Mbed TLS 库从 3.x 版本升级至 4.x 版本（后者不再提供通用的哈希函数），因此将代码中所有调用 Mbed TLS 库（IDF 内置）通用 SHA512 和 SHA256 哈希函数的地方，替换为了 Sodium 库中的等效函数。
-  * 对 RFControl、PWM、Pixel 和触摸传感器的相关代码进行了小幅更新，以适配乐鑫（Espressif）在 IDF 6 中移除的某些关键结构体字段及宏定义。
-    * ❗注意：IDF 6 移除了 `SOC_TOUCH_SENSOR_NUM` 宏，这导致 Arduino-ESP32 4.0.0 中的触摸传感器代码无法正常工作。目前已有社区成员发现了此问题并提交了修复方案[espressif/arduino-esp32#13182](https://github.com/espressif/arduino-esp32/pull/13182)。如果您的程序用到了触摸传感器，请暂时使用 Core 3.3.13 版本。
-
+* **解决了 Arduino-ESP32 Core 4.0.0 中因 IDF 从 5.x 迁移至 6.x 而引起的相应破坏性变更**
+  * 由于 IDF 6 将 Mbed TLS 库从 3.x 升级至 4.x，不再提供通用哈希函数的访问接口，因此将对 Mbed TLS 库（包含于 IDF）中通用 SHA512 和 SHA256 哈希函数的所有调用替换为 Sodium 库中的等效函数 
+  * 对 RFControl、PWM、Pixel 和触摸传感器代码进行了小幅更新，以适配 Espressif 在 IDF 6 中删除的关键结构体字段和关键宏
+    * ❗请注意：IDF 6 中删除 `SOC_TOUCH_SENSOR_NUM` 宏导致 Arduino-ESP32 4.0.0 的触摸传感器代码无法正常运行。  其他人已发现此问题，并提交了用于修复该问题的 PR (https://github.com/espressif/arduino-esp32/pull/13182)。  如果你的示例程序使用触摸传感器，请暂时使用 Core 3.3.13。
+  
 * ❗**最低 Core 版本要求更新**
-  * 请注意，HomeSpan 2.1.9 要求使用 Arduino-ESP32 Core 3.3.9 或更高版本。
+  * 请注意，HomeSpan 2.1.9 要求 Arduino-ESP32 Core 3.3.9 或更高版本
 
 有关此版本中包含的所有更改和错误修复的详细信息，请参阅 [发布](https://github.com/HomeSpan/HomeSpan/releases) 更新。
 
