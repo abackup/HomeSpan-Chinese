@@ -13,20 +13,20 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
 |当前 HomeSpan 生产版本 | **2.1.9** | - |
 |支持的芯片 | **ESP32、S2、S3、C3 、C5和 C6** | [^8266] |
 |最低要求 [Arduino-ESP32 核心](https://github.com/espressif/arduino-esp32) | **3.3.9** | [^fail] |
-|最新核心已使用 HomeSpan 进行全面测试 | **4.0.0** | [^tested] |
-|最小 Flash 分区大小 | **1.9MB** | - |
+|已通过 HomeSpan 全面测试的最新核心版本 | **4.0.0** | [^tested] |
+|最小闪存分区大小 | **1.9MB** | - |
 |推荐分区方案 | **最小 SPIFFS（1.9MB APP，带 OTA）** | [^partition] |
-| HomeKit 中心 | **HomePod 或 Apple TV** | [^homehub] |
+| HomeKit 家庭中枢 | **HomePod 或 Apple TV** | [^homehub] |
 
-[^8266]:HomeSpan 无法在 ESP-8266 上运行；不过，HomeSpan 的配套库 [SpanCast](https://github.com/HomeSpan/SpanCast) 确实提供了全面支持，允许 ESP-8266 设备作为远程传感器供 HomeSpan 使用。
+[^8266]:HomeSpan 无法在 ESP-8266 上运行，但 HomeSpan 的配套库 [SpanCast](https://github.com/HomeSpan/SpanCast) 完全支持将 ESP-8266 设备用作 HomeSpan 的远程传感器
 
-[^fail]: HomeSpan 的当前正式版无法在任何低于最低要求版本的 Arduino-ESP32 核心版本下编译。不过，HomeSpan 的早期版本可以在更早版本的 Arduino-ESP32 核心版本下编译和运行。每个版本的 [HomeSpan 分支](https://github.com/HomeSpan/HomeSpan/branches/all) 下的 README 文件详细说明了该版本可以使用哪个核心版本。
+[^fail]:当前正式发布的 HomeSpan 在低于所列最低版本的任何 Arduino-ESP32 Core 中均无法编译。  不过，早期版本的 HomeSpan 可以在较早版本的 Core 中编译并运行。  每个发行版本对应的 [HomeSpan 分支](https://github.com/HomeSpan/HomeSpan/branches/all) 下的 README 文件均详细说明了该版本可使用的核心版本
 
-[^tested]: 更高版本可能可以正常运行，但尚未测试。注意：HomeSpan 不支持使用 Arduino-ESP32 核心的 alpha、beta 或预发布候选版本——测试仅在核心的正式版上进行。
+[^tested]: 更高版本可能可以正常运行，但（目前）尚未经过测试。  请注意，HomeSpan *不* 支持使用 Arduino-ESP32 Core 的 alpha、beta 或预发布候选版本 - 仅对核心的正式发布版本进行测试。
 
-[^homehub]: Apple 的 HomeKit 架构[需要使用 Home Hub](https://support.apple.com/en-us/HT207057)（HomePod 或 Apple TV）才能完整正常运行任何 HomeKit 设备，包括基于 HomeSpan 的设备。***不支持在没有 Home Hub 的情况下使用 HomeSpan。***
+[^homehub]: Apple 的 HomeKit 架构[要求使用家庭中枢](https://support.apple.com/en-us/HT207057)（HomePod 或 Apple TV），才能确保所有 HomeKit 设备（包括基于 HomeSpan 的设备）完整、正常地运行。  ***不支持在没有家庭中枢的情况下使用 HomeSpan。***
 
-[^partition]: 此建议假设 ESP 设备具有 4MB 闪存。对于具有 8MB 或更多闪存的设备，您可以选择任何提供至少 1.9MB APP 空间和 1.9MB OTA 空间（如果使用 OTA）的分区方案。
+[^partition]: 此建议以配备 4MB 闪存的 ESP 设备为前提。  对于配备 8MB 或更多闪存的设备，可以选择任何至少提供 1.9MB APP 空间和 1.9MB OTA 空间（如使用 OTA）的分区方案
 
 ### HomeSpan 亮点
 
