@@ -1,14 +1,12 @@
-<!-- 原文时间：2023.3.19，校对时间：2025.2.27 -->
-
 # HomeSpan 配件类别
 
-每个 HomeSpan 设备都必须分配一个 HomeKit 配件类别。HomeSpan 将这些类别实现为 C++ 类，其名称与苹果公司在 [HAP-R2](../docs/HAP-R2.pdf) 的第 13 节中指定的拼写和大小写完全匹配，但没有任何空格。HomeSpan 配件类别在 HomeSpan 的 `Category` 命名空间中定义。例如，HomeSpan 将**车库门开启器**类别（HAP 类别 4）定义为 `Category::GarageDoorOpeners`，可以在初始化 HomeSpan 时使用，如下所示：
+每个 HomeSpan 设备都必须分配一个 HomeKit 配件类别。HomeSpan 将这些类别实现为 C++ 类，其名称的拼写和大小写与 Apple 在 HAP-R2 第 13 节中规定的完全一致，只是去除了空格。  HomeSpan 的配件类别定义在 HomeSpan 的 `Category` 命名空间中。  例如，HomeSpan 将*车库门开门器（Garage Door Openers）*类别（HAP 类别 4）定义为 `Category::GarageDoorOpeners`，可以在初始化 HomeSpan 时按如下方式使用：
 
 ```C++
 homeSpan.begin(Category::GarageDoorOpeners,"Acme Garage Door Lifts");
 ```
 
-下表提供了所有 HomeSpan 类别的列表。
+下表列出了 HomeSpan 的所有类别。
 
 ### 配件类别
 |序号|类别|中文|
@@ -40,7 +38,7 @@ homeSpan.begin(Category::GarageDoorOpeners,"Acme Garage Door Lifts");
 | 25|WindowCoverings |窗帘|
 | 26|Television |电视|
 
-请注意，HomeKit 主要使用设备的配件类别来确定在设备配对时在“家庭”应用中显示的图块。除了这个纯粹的装饰功能外，分配给设备的类别不会以任何方式限制可以在该设备上实现的服务或特性。
+请注意，HomeKit 主要使用设备的配件类别来确定设备配对时在“家庭”App 中显示的图标。  除了这一纯粹的外观功能外，分配给设备的类别并不会以任何方式限制该设备能够实现哪些服务或特征。
 
 ---
 
