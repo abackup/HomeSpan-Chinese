@@ -1,0 +1,18 @@
+#          --- HomeSpan 自定义分区表 ---
+#
+# 与 min_spiffs 类似，不过末尾的 128K SPIFF 块
+# 被替换为 128K NVS 块，原始的 20K NVS 块
+# 不再使用。这是因为 HomeSpan 默认使用名为 "nvs"
+# 的分区作为 NVS 存储空间，因此会忽略名为
+# "unused_nvs" 的分区。
+#
+# 请注意，此表设计用于 4MB 闪存。
+# 若使用 8MB 闪存，将 app0 和 app1 各增加 2048K 至 3968K。
+# 若使用 16MB 闪存，将 app0 和 app1 各增加 6144K 至 8064K
+#
+unused_nvs,data,nvs,,20K,
+otadata,data,ota,,8K,
+app0,app,ota_0,,1920K,
+app1,app,ota_1,,1920K,
+nvs,data,nvs,,128K,
+coredump,data,coredump,,64K,
