@@ -28,34 +28,29 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 
 
 ##  必需服务
-
 ### AccessoryInformation (3E)
-
 <i> 必需的标识信息。  对于 HomeSpan 设备中的每个配件，此服务都必须作为第一项服务包含在内。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Identify (14) :small_blue_diamond:</b><ul><li> 当 HomeKit 要求 HomeSpan 运行配件的标识过程时，触发更新</li></ul></td><td align="center">bool</td><td align="center">写</td><td align="center">1</td><td align="center">1</td><td><ul><li><span>RUN_ID&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>Name (23) :small_blue_diamond:</b><ul><li> 配件的默认显示名称</li></ul></td><td align="center">string</td><td align="center">读</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
-<tr><td><b>FirmwareR通知ision (52) </b><ul><li> 必须采用 x[.y[.z]] 格式 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"1.0.0"</td></tr>
+<tr><td><b>FirmwareReveision (52) </b><ul><li> 必须采用 x[.y[.z]] 格式 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"1.0.0"</td></tr>
 <tr><td><b>Manufacturer (20) </b><ul><li> 任意字符串 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读</td><td align="center">-</td><td align="center">-</td><td align="center">"HomeSpan"</td></tr>
 <tr><td><b>Model (21) </b><ul><li> 任意字符串 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读</td><td align="center">-</td><td align="center">-</td><td align="center">"HomeSpan-ESP32"</td></tr>
 <tr><td><b>SerialNumber (30) </b><ul><li> 任意字符串 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读</td><td align="center">-</td><td align="center">-</td><td align="center">"HS-12345"</td></tr>
-<tr><td><b>HardwareR通知ision (53) </b><ul><li> 必须采用 x[.y[.z]] 格式 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读</td><td align="center">-</td><td align="center">-</td><td align="center">"1.0.0"</td></tr>
+<tr><td><b>HardwareReveision (53) </b><ul><li> 必须采用 x[.y[.z]] 格式 - 仅供参考</li></ul></td><td align="center">string</td><td align="center">读</td><td align="center">-</td><td align="center">-</td><td align="center">"1.0.0"</td></tr>
 </table><br>
 
 ##  灯光、电源与开关
-
 ### BatteryService (96)
-
 <i> 定义独立的电池服务。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
-<tr><td><b>BatteryL通知el (68) :small_blue_diamond:</b><ul><li> 以百分比表示</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">100</td></tr>
+<tr><td><b>BatteryLevel (68) :small_blue_diamond:</b><ul><li> 以百分比表示</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">100</td></tr>
 <tr><td><b>ChargingState (8F) :small_blue_diamond:</b><ul><li> 指示电池的充电状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>NOT_CHARGING&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>CHARGING&nbsp(1)&nbsp;</span></li><li><span>NOT_CHARGEABLE&nbsp(2)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) :small_blue_diamond:</b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### LightBulb (43)
-
 <i> 定义任意类型的灯。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>On (25) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">bool</td><td align="center">读+写+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>OFF&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ON&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -67,7 +62,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### Outlet (47)
-
 <i> 定义一个可控插座，用于为任意灯具或电器供电。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>On (25) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">bool</td><td align="center">读+写+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>OFF&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ON&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -75,16 +69,14 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
-### Stateless读ogrammableSwitch (89)
-
+### StatelessProgrammableSwitch (89)
 <i> 定义“无状态”可编程开关，可用于在“家庭”App 中触发操作。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
-<tr><td><b>读ogrammableSwitch通知ent (73) :small_blue_diamond:</b><ul><li> 指定按键的按压类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知+NV</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>SINGLE_读ESS&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DOUBLE_读ESS&nbsp(1)&nbsp;</span></li><li><span>LONG_读ESS&nbsp(2)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>ProgrammableSwitchEvent (73) :small_blue_diamond:</b><ul><li> 指定按键的按压类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知+NV</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>SINGLE_PRESS&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DOUBLE_PRESS&nbsp(1)&nbsp;</span></li><li><span>LONG_PRESS&nbsp(2)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ServiceLabelIndex (CB) </b><ul><li> 用于区分配件中同一服务的多个实例的数字索引</li></ul></td><td align="center">uint8</td><td align="center">读</td><td align="center">1</td><td align="center">255</td><td align="center">1</td></tr>
 </table><br>
 
 ### Switch (49)
-
 <i> 定义通用开关。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>On (25) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">bool</td><td align="center">读+写+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>OFF&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ON&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -92,9 +84,7 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ##  供暖、通风与空调 (HVAC)
-
 ### AirPurifier (BB)
-
 <i> 定义基本的空气净化器，具有可选的风扇和摆风模式。  可选的关联服务：<b>FilterMaintenance</b>。  与 <b>AirSensor</b> 服务结合可实现自动化操作。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -107,7 +97,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### Fan (B7)
-
 <i> 定义风扇。  与 <b>LightBulb</b> 服务结合可创建带灯吊扇。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -121,17 +110,15 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### FilterMaintenance (BA)
-
 <i> 定义滤网维护检查。  仅用作 <b>AirPurifier</b> 服务的关联服务。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>FilterChangeIndication (AC) :small_blue_diamond:</b><ul><li> 指示滤网状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_CHANGE_NEEDED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>CHANGE_NEEDED&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>FilterLifeL通知el (AB) </b><ul><li> 以剩余使用寿命的百分比表示</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">100</td></tr>
-<tr><td><b>ResetFilterIndication (AD) </b><ul><li> 用户选择重置 <b>FilterChangeIndication</b> 时触发更新（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">写</td><td align="center">1</td><td align="center">1</td><td><ul><li><span>RESET_FILTER&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>FilterLifeLevel (AB) </b><ul><li> 以剩余使用寿命的百分比表示</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">100</td></tr>
+<tr><td><b>ResetFilterIndication (AD) </b><ul><li> 用户选择重置 <b>FilterChangeIndication</b> 时触发更新（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">写</td><td align="center">1</td><td align="center">1</td><td><ul><li><span>RESET_FILTER&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### HeaterCooler (BC)
-
 <i> 定义独立的加热器、制冷器，或加热/制冷一体机。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -148,7 +135,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### HumidifierDehumidifier (BD)
-
 <i> 定义加湿器、除湿器，或加湿/除湿一体机。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -159,13 +145,12 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>RelativeHumidityHumidifierThreshold (CA) </b><ul><li> 湿度降至此阈值以下时启动加湿器</li></ul></td><td align="center">float</td><td align="center">读+写+通知</td><td align="center">0</td><td align="center">100</td><td align="center">50</td></tr>
 <tr><td><b>RotationSpeed (29) </b><ul><li> 以百分比表示</li></ul></td><td align="center">float</td><td align="center">读+写+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
 <tr><td><b>SwingMode (B6) </b><ul><li> 指示是否启用摆风模式</li></ul></td><td align="center">uint8</td><td align="center">读+通知+写</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>SWING_DISABLED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>SWING_ENABLED&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>WaterL通知el (B5) </b><ul><li> 以百分比表示</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
+<tr><td><b>WaterLevel (B5) </b><ul><li> 以百分比表示</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
 <tr><td><b>LockPhysicalControls (A7) </b><ul><li> 指示是否启用本地控制锁</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>CONTROL_LOCK_DISABLED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>CONTROL_LOCK_ENABLED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### Slat (B9)
-
 <i> 定义电动通风百叶。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentSlatState (AA) :small_blue_diamond:</b><ul><li> 指示百叶的当前状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>FIXED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>JAMMED&nbsp(1)&nbsp;</span></li><li><span>SWINGING&nbsp(2)&nbsp;</span></li></ul></td></tr>
@@ -177,7 +162,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### Thermostat (4A)
-
 <i> 定义用于控制暖炉、空调或两者的恒温器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentHeatingCoolingState (F) :small_blue_diamond:</b><ul><li> 指示设备当前正在加热、制冷或空闲</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>IDLE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>HEATING&nbsp(1)&nbsp;</span></li><li><span>COOLING&nbsp(2)&nbsp;</span></li></ul></td></tr>
@@ -193,9 +177,7 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ##  独立传感器
-
 ### AirQualitySensor (8D)
-
 <i> 定义空气质量传感器。 </i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>AirQuality (95) :small_blue_diamond:</b><ul><li> 主观评价</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">5</td><td><ul><li><span>UNKNOWN&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>EXCELLENT&nbsp(1)&nbsp;</span></li><li><span>GOOD&nbsp(2)&nbsp;</span></li><li><span>FAIR&nbsp(3)&nbsp;</span></li><li><span>INFERIOR&nbsp(4)&nbsp;</span></li><li><span>POOR&nbsp(5)&nbsp;</span></li></ul></td></tr>
@@ -206,140 +188,128 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>PM10Density (C7) </b><ul><li> 10 微米颗粒物浓度，以 &micro;g/m<sup>3</sup> 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1000</td><td align="center">0</td></tr>
 <tr><td><b>VOCDensity (C8) </b><ul><li> 以 &micro;g/m<sup>3</sup> 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1000</td><td align="center">0</td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### CarbonDioxideSensor (97)
-
 <i> 定义二氧化碳传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CarbonDioxideDetected (92) :small_blue_diamond:</b><ul><li> 指示是否检测到异常水平</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NORMAL&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ABNORMAL&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>CarbonDioxideL通知el (93) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100000</td><td align="center">0</td></tr>
-<tr><td><b>CarbonDioxidePeakL通知el (94) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100000</td><td align="center">0</td></tr>
+<tr><td><b>CarbonDioxideLevel (93) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100000</td><td align="center">0</td></tr>
+<tr><td><b>CarbonDioxidePeakLevel (94) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100000</td><td align="center">0</td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### CarbonMonoxideSensor (7F)
-
 <i> 定义一氧化碳传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CarbonMonoxideDetected (69) :small_blue_diamond:</b><ul><li> 指示是否检测到异常水平</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NORMAL&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ABNORMAL&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>CarbonMonoxideL通知el (90) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
-<tr><td><b>CarbonMonoxidePeakL通知el (91) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
+<tr><td><b>CarbonMonoxideLevel (90) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
+<tr><td><b>CarbonMonoxidePeakLevel (91) </b><ul><li> 以百万分之一 (ppm) 为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### ContactSensor (80)
-
 <i> 定义接触传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>ContactSensorState (6A) :small_blue_diamond:</b><ul><li> 指示是否检测到接触（即闭合）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>DETECTED&nbsp(0)&nbsp;</span></li><li><span>NOT_DETECTED&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### HumiditySensor (82)
-
 <i> 定义湿度传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentRelativeHumidity (10) :small_blue_diamond:</b><ul><li> 当前湿度，以百分比表示</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### LeakSensor (83)
-
 <i> 定义漏水传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>LeakDetected (70) :small_blue_diamond:</b><ul><li> 指示是否检测到漏水</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_DETECTED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DETECTED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### LightSensor (84)
-
 <i> 定义光照传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
-<tr><td><b>CurrentAmbientLightL通知el (6B) :small_blue_diamond:</b><ul><li> 以勒克斯（流明/m<sup>2</sup>）为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0.0001</td><td align="center">100000</td><td align="center">1</td></tr>
+<tr><td><b>CurrentAmbientLightLevel (6B) :small_blue_diamond:</b><ul><li> 以勒克斯（流明/m<sup>2</sup>）为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0.0001</td><td align="center">100000</td><td align="center">1</td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### MotionSensor (85)
-
 <i> 定义运动传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>MotionDetected (22) :small_blue_diamond:</b><ul><li> 指示是否检测到运动</li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_DETECTED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DETECTED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### OccupancySensor (86)
-
 <i> 定义占用传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>OccupancyDetected (71) :small_blue_diamond:</b><ul><li> 指示是否检测到有人占用</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_DETECTED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DETECTED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### SmokeSensor (87)
-
 <i> 定义烟雾传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>SmokeDetected (76) :small_blue_diamond:</b><ul><li> 指示是否检测到烟雾</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_DETECTED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DETECTED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### TemperatureSensor (8A)
-
 <i> 定义温度传感器。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentTemperature (11) :small_blue_diamond:</b><ul><li> 当前温度，以摄氏度为单位</li></ul></td><td align="center">float</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
 <tr><td><b>StatusActive (75) </b><ul><li> 指示服务是否正常运行 </li></ul></td><td align="center">bool</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_FUNCTIONING&nbsp(0)&nbsp;</span></li><li><span>FUNCTIONING&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusLowBattery (79) </b><ul><li> 指示电池状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_LOW_BATTERY&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOW_BATTERY&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ##  门、门锁与窗户
-
 ### Door (81)
-
 <i> 定义电动门。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentPosition (6D) :small_blue_diamond:</b><ul><li> 当前位置（百分比），从完全关闭 (0) 到完全打开 (100)</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
@@ -349,15 +319,13 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### Doorbell (121)
-
 <i> 定义门铃。  可以独立使用，也可以与 <b>LockMechanism</b> 服务配合使用。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
-<tr><td><b>读ogrammableSwitch通知ent (73) :small_blue_diamond:</b><ul><li> 指定按键的按压类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知+NV</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>SINGLE_读ESS&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DOUBLE_读ESS&nbsp(1)&nbsp;</span></li><li><span>LONG_读ESS&nbsp(2)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>读ogrammableSwitchEvent (73) :small_blue_diamond:</b><ul><li> 指定按键的按压类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知+NV</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>SINGLE_PRESS&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DOUBLE_PRESS&nbsp(1)&nbsp;</span></li><li><span>LONG_PRESS&nbsp(2)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### GarageDoorOpener (41)
-
 <i> 定义电动车库门开启装置。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentDoorState (E) :small_blue_diamond:</b><ul><li> 指示门的当前状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">4</td><td><ul><li><span>OPEN&nbsp(0)&nbsp;</span></li><li><span>CLOSED&nbsp(1)&nbsp;</span>:heavy_check_mark:</li><li><span>OPENING&nbsp(2)&nbsp;</span></li><li><span>CLOSING&nbsp(3)&nbsp;</span></li><li><span>STOPPED&nbsp(4)&nbsp;</span></li></ul></td></tr>
@@ -369,7 +337,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### LockMechanism (45)
-
 <i> 定义电子锁。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>LockCurrentState (1D) :small_blue_diamond:</b><ul><li> 指示锁的状态</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">3</td><td><ul><li><span>UNLOCKED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>LOCKED&nbsp(1)&nbsp;</span></li><li><span>JAMMED&nbsp(2)&nbsp;</span></li><li><span>UNKNOWN&nbsp(3)&nbsp;</span></li></ul></td></tr>
@@ -378,7 +345,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### Window (8B)
-
 <i> 定义电动窗户。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>CurrentPosition (6D) :small_blue_diamond:</b><ul><li> 当前位置（百分比），从完全关闭 (0) 到完全打开 (100)</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
@@ -388,7 +354,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ### WindowCovering (8C)
-
 <i> 定义电动窗帘、纱窗、遮阳篷等。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>TargetPosition (7C) :small_blue_diamond:</b><ul><li> 指示目标位置（百分比），从完全关闭 (0) 到完全打开 (100)</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">100</td><td align="center">0</td></tr>
@@ -402,30 +367,26 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ##  水系统
-
 ### Faucet (D7)
-
 <i> 定义多阀门设备的主控服务。  关联服务：<b>Valve</b>（至少需要一个）和 <b>HeaterCooler</b>（可选）。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### IrrigationSystem (CF)
-
 <i> 定义灌溉系统。  关联服务：<b>Valve</b> 服务（至少需要一个）。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>读ogramMode (D1) :small_blue_diamond:</b><ul><li> 指示是否正在运行预定计划</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>NONE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>SCHEDULED&nbsp(1)&nbsp;</span></li><li><span>SCHEDULE_OVERRIDEN&nbsp(2)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>InUse (D2) :small_blue_diamond:</b><ul><li> 服务设为激活时，指示其当前是否在使用中</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_IN_USE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>IN_USE&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>RemainingDuration (D4) </b><ul><li> 服务保持激活/开启状态的剩余时长（秒）</li></ul></td><td align="center">uint32</td><td align="center">读+通知</td><td align="center">0</td><td align="center">3600</td><td align="center">60</td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ### Valve (D0)
-
 <i> 定义电子阀门。  可独立使用，也可作为 <b>Faucet</b> 或 <b>IrrigationSystem</b> 服务的关联服务。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -435,29 +396,25 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>RemainingDuration (D4) </b><ul><li> 服务保持激活/开启状态的剩余时长（秒）</li></ul></td><td align="center">uint32</td><td align="center">读+通知</td><td align="center">0</td><td align="center">3600</td><td align="center">60</td></tr>
 <tr><td><b>IsConfigured (D6) </b><ul><li> 指示关联服务是否已配置</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_CONFIGURED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>CONFIGURED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ServiceLabelIndex (CB) </b><ul><li> 用于区分配件中同一服务的多个实例的数字索引</li></ul></td><td align="center">uint8</td><td align="center">读</td><td align="center">1</td><td align="center">255</td><td align="center">1</td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ##  安防系统
-
 ### SecuritySystem (7E)
-
 <i> 定义安防系统。  通常与 <b>MotionSensor</b> 和 <b>ContactSensor</b> 服务配合使用。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>SecuritySystemCurrentState (66) :small_blue_diamond:</b><ul><li> 指示安防系统的当前状态 </li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">4</td><td><ul><li><span>ARMED_STAY&nbsp(0)&nbsp;</span></li><li><span>ARMED_AWAY&nbsp(1)&nbsp;</span></li><li><span>ARMED_NIGHT&nbsp(2)&nbsp;</span></li><li><span>DISARMED&nbsp(3)&nbsp;</span>:heavy_check_mark:</li><li><span>ALARM_TRIGGERED&nbsp(4)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>SecuritySystemTargetState (67) :small_blue_diamond:</b><ul><li> 指示安防系统的目标状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">3</td><td><ul><li><span>ARM_STAY&nbsp(0)&nbsp;</span></li><li><span>ARM_AWAY&nbsp(1)&nbsp;</span></li><li><span>ARM_NIGHT&nbsp(2)&nbsp;</span></li><li><span>DISARM&nbsp(3)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
 <tr><td><b>SecuritySystemAlarmType (8E) </b><ul><li> 指示警报是否因已知原因触发</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>KNOWN&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>UNKNOWN&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 通知e App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>StatusTampered (7A) </b><ul><li> 指示服务是否受到篡改</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_TAMPERED&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>TAMPERED&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
 ##  电视
-
 ### InputSource (D9)
-
-<i> 定义电视的输入源。  仅用作 <b>Tel通知ision</b> 服务的关联服务。</i><br><table>
+<i> 定义电视的输入源。  仅用作 <b>Televeision</b> 服务的关联服务。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Identifier (E6) :small_blue_diamond:</b><ul><li> <b>InputSource</b> 的数字标识符。</li></ul></td><td align="center">uint32</td><td align="center">读</td><td align="center">0</td><td align="center">255</td><td align="center">0</td></tr>
 <tr><td><b>ConfiguredName (E3) :small_blue_diamond:</b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
@@ -466,9 +423,8 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>TargetVisibilityState (134) </b><ul><li> 指示服务的目标可见性，可在“家庭”App 的设置页面选择</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>VISIBLE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>NOT_VISIBLE&nbsp(1)&nbsp;</span></li></ul></td></tr>
 </table><br>
 
-### Tel通知ision (D8)
-
-<i> 定义电视。  可选的关联服务：<b>InputSource</b> 和 <b>Tel通知isionSpeaker</b>。</i><br><table>
+### Televeision (D8)
+<i> 定义电视。  可选的关联服务：<b>InputSource</b> 和 <b>TeleveisionSpeaker</b>。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) :small_blue_diamond:</b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
@@ -478,9 +434,8 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>PowerModeSelection (DF) </b><ul><li> 定义时，会在“家庭”App 中创建“查看电视设置”按钮，按下该按钮将触发对此特征的更新 </li></ul></td><td align="center">uint8</td><td align="center">写</td><td align="center">0</td><td align="center">0</td><td><ul><li><span>VIEW_SETTINGS&nbsp(0)&nbsp;</span></li></ul></td></tr>
 </table><br>
 
-### Tel通知isionSpeaker (113)
-
-<i> 定义可以通过 iPhone 上的遥控器组件进行控制的电视扬声器。  仅用作 <b>Tel通知ision</b> 服务的关联服务。</i><br><table>
+### TeleveisionSpeaker (113)
+<i> 定义可以通过 iPhone 上的遥控器组件进行控制的电视扬声器。  仅用作 <b>Televeision</b> 服务的关联服务。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>VolumeControlType (E9) :small_blue_diamond:</b><ul><li> 指示音量控制类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">3</td><td><ul><li><span>NONE&nbsp(0)&nbsp;</span></li><li><span>RELATIVE&nbsp(1)&nbsp;</span></li><li><span>RELATIVE_CURRENT&nbsp(2)&nbsp;</span></li><li><span>ABSOLUTE&nbsp(3)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
 <tr><td><b>VolumeSelector (EA) :small_blue_diamond:</b><ul><li> 在遥控器组件中选定电视时，按下 iPhone 音量增大/减小按钮会触发更新</li></ul></td><td align="center">uint8</td><td align="center">写</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>VOLUME_UP&nbsp(0)&nbsp;</span></li><li><span>VOLUME_DOWN&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -488,14 +443,12 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 </table><br>
 
 ##  其他
-
 ### ServiceLabel (CC)
-
 <i> 通过将无法设置名称的服务（例如 <b>Stateless读ogrammableSwitch</b>）关联至本服务，定义其命名规则。  使用时，这些其他服务必须各自包含一个值唯一的 <b>ServiceLabelIndex</b> 特征。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>ServiceLabelNamespace (CD) :small_blue_diamond:</b><ul><li> 指示由 <b>ServiceLabel</b> 服务关联在一起的未命名服务在“家庭”App 中的显示方式  </li></ul></td><td align="center">uint8</td><td align="center">读</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>DOTS&nbsp(0)&nbsp;</span></li><li><span>NUMERALS&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
 </table><br>
 
----**
+---
 
 [↩️](../README.md#resources) 返回欢迎页面
