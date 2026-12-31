@@ -11,7 +11,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 >[!NOTE]
 > 这些教程已更新，以反映 iOS 27.2 中“家庭”App 的行为。  Apple 不断对“家庭”App 和 HomeKit 的工作方式进行大大小小的更改，很少提前通知，而且经常没有文档说明。  如果发现某个示例未按照教程描述运行，欢迎提交新的 Issue（问题）。
 
-### [示例 1 - SimpleLightBulb](../examples/01-SimpleLightBulb)
+### [示例 1 - SimpleLightBulb](../examples/01-SimpleLightBulb/01-SimpleLightBulb.ino)
 第一个示例介绍 HomeSpan 库，并演示如何使用 HomeSpan 配件、服务和特征对象的组合，实现简单的灯光开关控制。  将此程序上传至 HomeSpan 设备，并将设备与家庭配对后，iPhone、iPad 或 Mac 的“家庭”App 中将出现一个新的“灯泡”卡片。虽然该卡片可正常操作（即可以将灯泡的状态更改为“开”或“关”），但我们尚未将实际灯具或 LED 接到 HomeSpan 设备上，所以实际并不会亮起任何东西。  在本示例及接下来的几个示例中，我们将重点学习 HomeKit 控件的不同配置方式。  从示例 5 开始，将 LED 连接到设备上，并介绍真正能够通过“家庭”App 打开和关闭 LED 的方法。  本示例包含以下 HomeSpan API 主题：
 
 * `homeSpan` 全局对象及其 `begin()` 和 `poll()` 方法
@@ -21,18 +21,18 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 
 另请参阅：[HomeSpan API 概览](Overview.md)
 
-### [示例 2 - CeilingFanWithLights](../examples/02-CeilingFanWithLights)
+### [示例 2 - CeilingFanWithLights](../examples/02-CeilingFanWithLights/02-CeilingFanWithLights.ino)
 示例 2 展示如何通过向单个配件添加多个操作服务来创建多功能配件，例如集成两盏灯的吊扇。  同时演示如何使用可选的 `ConfiguredName()` 特征为每项服务创建自定义名称。
 
-### [示例 3 - AdvancedCeilingFan](../examples/04-AdvancedCeilingFan)
+### [示例 3 - AdvancedCeilingFan](../examples/03-AdvancedCeilingFan/03-AdvancedCeilingFan.ino)
 示例 3 在示例 2 的基础上增加了用于设置风扇速度、旋转方向和灯光亮度的特征。  本示例新增以下 HomeSpan API 主题：
 
 * 使用 `setRange()` 设置特征的允许取值范围和增量值
 
-### [示例 4 - AccessoryBridges](../examples/04-AccessoryBridges)
+### [示例 4 - AccessoryBridges](../examples/04-AccessoryBridges/04-AccessoryBridges.ino)
 示例 4 在示例 3 的基础上，在配置中添加三个额外且相互独立的配件，每个配件在“家庭”App 中均有自己的配件卡片。在 HomeKit 术语中，拥有多个配件的设备称为“网桥”设备。  本示例提供创建完全符合规范的网桥设备所需的全部细节，该设备包含一个“网桥”配件和四个独立的操作配件。
 
-### [示例 5 - WorkingLEDs](../examples/05-WorkingLEDs)
+### [示例 5 - WorkingLEDs](../examples/05-WorkingLEDs/05-WorkingLEDs.ino)
 示例 5 在示例 1 的基础上添加了控制实际连接至 ESP32 的 LED 所需的代码。回想一下，示例 1 中创建了“家庭”App 内用于控制灯光开关的配件卡片的全部功能，尽管它并未实际控制 ESP32 上的任何器件。  为了操控实际设备，需要对 HomeSpan 编程，使其通过在现实中的灯具上执行某种操作，来响应“家庭”App 的“更新”请求。  本示例新增以下 HomeSpan API 主题：
 
 * 从 HomeSpan 基础服务类创建特定于设备的派生服务结构体（类）
@@ -41,7 +41,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 * 使用 `SpanCharacteristic *` 指针保存对特征对象的引用
 * 使用 `getVal()` 和 `getNewVal()` 方法获取特征的当前值和更新后的新值
 
-### [示例 6 - DimmableLED](../examples/06-DimmableLED)
+### [示例 6 - DimmableLED](../examples/06-DimmableLED/06-DimmableLED.ino)
 示例 6 对示例 5 进行修改，使 LED #2 不再仅支持开关，还可以调光。  本示例新增以下 HomeSpan API 主题：
 
 * 通过实例化 `LedPin()` 对象，实现脉宽调制（PWM），控制连接至 ESP32 任意引脚的 LED
@@ -50,7 +50,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 
 另请参阅：[脉宽调制](PWM.md)
 
-### [示例 7 - MessageLogging](../examples/07-MessageLogging) <a name="example-7---messagelogging"></a>
+### [示例 7 - MessageLogging](../examples/07-MessageLogging/07-MessageLogging.ino) <a name="example-7---messagelogging"></a>
 示例 7 介绍如何向 HomeSpan 程序添加日志消息。  除了新增日志消息外，配置与示例 6 相同。  本示例新增以下 HomeSpan API 主题：
 
 * 使用 `LOG0()`、`LOG1()` 和 `LOG2()` 宏为不同日志级别创建日志消息
@@ -60,38 +60,38 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 
 另请参阅：[消息日志](Logging.md)
 
-### [示例 8 - RGB_LED](../examples/08-RGB_LED)
+### [示例 8 - RGB_LED](../examples/08-RGB_LED/08-RGB_LED.ino)
 示例 8 演示如何控制共阴极 RGB LED，设置任意颜色和亮度。  本示例新增以下 HomeSpan API 主题：
 
 * 使用 `LedPin::HSVtoRGB()` 将 HomeKit 色相/饱和度/亮度值转换为红色/绿色/蓝色值
 * 使用 `getVal()` 的可选模板功能，例如 `getVal<float>()`
 
-### [示例 9 - ServiceLoops](../examples/09-ServiceLoops)
+### [示例 9 - ServiceLoops](../examples/09-ServiceLoops/09-ServiceLoops.ino)
 示例 9 介绍 HomeKit 的*事件通知*，用于实现两个新配件 - 温度传感器和空气质量传感器。  当然，为了本示例的演示目的，不会将这些物理设备实际接到 ESP32 上，而是模拟定期“读取”它们的属性，并将任何变化的值通知 HomeKit。  本示例新增以下 HomeSpan API 主题：
 
 * 在派生服务中实现虚方法 `loop()`
 * 使用 `timeVal()` 方法跟踪自上次更新特征以来经过的时间
 * 使用 `setVal()` 方法设置特征的值并触发事件通知
 
-### [示例 10 - TargetStates](../examples/10-TargetStates)
+### [示例 10 - TargetStates](../examples/10-TargetStates/10-TargetStates.ino)
 示例 10 通过实现两个新服务——车库门开门器和电动窗帘，演示如何同时使用 `update()` 和 `loop()` 方法。  两个实例均展示了 HomeKit 的目标状态/当前状态框架。  本示例新增以下 HomeSpan API 主题：
 
 * 使用枚举常量设置表示离散状态（例如“升起中”、“关闭中”）的特征值
 
-### [示例 11 - EmulatedPushButtons](../examples/11-EmulatedPushButtons)
+### [示例 11 - EmulatedPushButtons](../examples/11-EmulatedPushButtons/11-EmulatedPushButtons.ino)
 示例 14 演示如何在服务的 `loop()` 方法中使用 `setVal()` 和 `timeVal()` 方法，在“家庭”App 中创建一个模拟按钮开关的卡片。  在本示例中，按下“家庭”App 中的卡片会使其打开，令 LED 闪烁 3 次，然后关闭（就像实际按钮可能执行的操作）。
 
-### [示例 12 - RealPushButtons](../examples/12-RealPushButtons)
+### [示例 12 - RealPushButtons](../examples/12-RealPushButtons/12-RealPushButtons.ino)
 本示例介绍 HomeSpan 的一项功能，让你轻松将实体按钮连接至 ESP32 设备的任意引脚。  然后可以使用这些按钮手动控制连接至设备的任何电器，例如灯具或风扇。  在本示例中，通过单击、双击和长按的组合，使用 3 个按钮控制 LED 的开关、亮度和“收藏”设置。  每次按下按钮后，都会使用 `setVal()` 方法将事件通知发送回 HomeKit，使“家庭”App 卡片立即反映你对 LED 开关和亮度所做的手动更改。本示例新增以下 HomeSpan API 主题：
 
 * 使用 `SpanButton()` 在 ESP32 任意引脚上创建按钮对象
 * 在派生服务中实现虚方法 `button()`
 * 解析 SINGLE、DOUBLE 和 LONG（单击、双击、长按）按钮事件
 
-### [示例 13 - ProgrammableSwitches](../examples/13-ProgrammableSwitches)
+### [示例 13 - ProgrammableSwitches](../examples/13-ProgrammableSwitches/13-ProgrammableSwitches.ino)
 示例 13 并未介绍任何新的 HomeSpan 功能，而是展示了 HomeKit 的一项独特功能，可以轻松通过 HomeSpan 使用。在此前所有示例中，我们都使用 ESP32 控制本地电器 - 即直接连接至 ESP32 设备的某个器件。  然后展示了如何通过 HomeKit 的 iOS 或 macOS“家庭”App 控制设备，或者通过直接连接到 ESP32 的本地按钮控制设备。在本示例中则反其道而行之，使用连接至 ESP32 的按钮来控制任意类型的其他 HomeKit 设备。  为此，将使用 HomeKit 的无状态可编程开关服务。
 
-### [示例 14 - LinkedServices](../examples/14-LinkedServices)
+### [示例 14 - LinkedServices](../examples/14-LinkedServices/14-LinkedServices.ino)
 示例 14 介绍 HAP 的关联服务概念，并通过实现多喷头淋浴系统演示其用法。本示例新增以下 HomeSpan API 主题：
 
 * 使用 `addLink()` 方法创建关联服务
@@ -99,12 +99,12 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 
 这是一个相当复杂的示例，特意采用多种编码风格，以说明 C++ 在 HomeSpan 中声明并创建对象的不同方式。
 
-### [示例 15 - SavingStatus](../examples/15-SavingStatus)
+### [示例 15 - SavingStatus](../examples/15-SavingStatus/15-SavingStatus.ino)
 示例 15 通过实现两个可调光 LED，演示如何将特征的值自动保存至设备的非易失性存储（NVS）中，从而在设备断电后的启动过程中恢复这些值。本示例新增以下 HomeSpan API 主题：
 
 * 通过将构造函数的第二个参数设为 `true`，通知 HomeSpan 将特征值存储到 NVS 中
 
-### [示例 16 - WebLog](../examples/16-WebLog) <a name="example-16---weblog"></a>
+### [示例 16 - WebLog](../examples/16-WebLog/16-WebLog.ino) <a name="example-16---weblog"></a>
 示例 16 通过实现两个开关型 LED，演示如何向 HomeSpan 程序添加 Web 日志、如何使用 NTP 时间服务器同步设备内部时钟，以及如何创建自己的 Web 日志消息。  本示例新增以下 HomeSpan API 主题：
 
 * 使用 `homeSpan.enableWebLog()` 方法启用 HomeSpan Web 日志，并指定可选的 NTP 时间服务器
@@ -112,7 +112,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 
 另请参阅：[消息日志](Logging.md)
 
-### [示例 17 - AdvancedTechniques](../examples/17-AdvancedTechniques)
+### [示例 17 - AdvancedTechniques](../examples/17-AdvancedTechniques/17-AdvancedTechniques.ino)
 示例 17 通过实现一个“动态”网桥，介绍多项高级技术，该网桥允许随时*交互式*添加和删除灯具配件，无需重启设备。  本示例新增以下 HomeSpan API 主题：
 
 * 使用 `SpanUserCommand()` 创建自定义 CLI 命令
@@ -120,10 +120,10 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 * 使用 `homeSpan.updateDatabase()` 刷新配件数据库（自动更新“家庭”App）
 * 使用 `homeSpan.autoPoll()` 在后台实现 HomeSpan 轮询（若有第二个核心，则在第二核心上运行）
 
-### [示例 18 - AccessoryIdentifiers](../examples/18-AccessoryIdentifiers)
+### [示例 18 - AccessoryIdentifiers](../examples/18-AccessoryIdentifiers/18-AccessoryIdentifiers.ino)
 示例 18 展示如何使用每个配件必需的 AccessoryInformation 服务中始终存在的 Identifier 特征，创建可在设备配对时从“家庭”App 触发的自定义“识别例程”。  本示例不使用任何新的 HomeSpan 方法。
 
-### [示例 19 - TLV8 Characteristics](../examples/19-TLV8_Characteristics)
+### [示例 19 - TLV8 Characteristics](../examples/19-TLV8_Characteristics/19-TLV8_Characteristics.ino)
 示例 22 通过实现 DisplayOrder 特征来演示如何创建并使用基于 TLV8 的特征。该特征用于设定电视服务的输入源在“家庭”App 中显示的顺序。  本示例新增以下 HomeSpan API 主题：
 
 * 使用 HomeSpan 的 TLV8 类创建 TLV8 对象
