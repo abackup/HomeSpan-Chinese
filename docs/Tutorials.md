@@ -163,7 +163,7 @@ HomeKit *未公开文档*的电视服务示例，展示如何使用不同特征�
 ### [ProgrammableHub](../examples/Other%20Examples/ProgrammableHub/ProgrammableHub.ino)
 演示如何实现完全可编程的灯具配件中枢，使用户可直接通过设备托管的 *Web 界面*或 HomeSpan 的*命令行接口*，*动态*添加/删除最多 12 个灯具配件。  每个灯具均可配置为可调光/不可调光，并选择无颜色控制、完整 RGB 颜色控制或色温控制。  基于示例 17 中使用的许多高级技术
 
-### [RemoteSensors](../examples/Other%20Examples/RemoteSensors/RemoteSensors.ino)
+### [RemoteSensors](../examples/Other%20Examples/RemoteSensors)
 演示如何使用 *SpanCast* 将消息从运行轻量级程序的电池供电远程空气质量传感器发送至由墙插电源供电的空气质量监测站，后者运行实现空气质量传感器配件的完整 HomeSpan 程序。  关于 *SpanCast* 类及其所有方法的详情，请参阅 HomeSpan 的 [SpanCast ](https://github.com/abackup/SpanCast-Chinese)代码仓库
 
 ### [FadingLED](../examples/Other%20Examples/FadingLED/FadingLED.ino)
