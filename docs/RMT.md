@@ -1,132 +1,129 @@
-<!-- 原文时间：2024.9.26，校对时间：2025.2.28 -->
+# 遥控器射频 / 红外信号生成
 
-
-# 远程控制射频/红外信号生成
-
-ESP32 具有片上远程控制 (RMT) 信号发生器，旨在驱动射频或红外发射器。HomeSpan 包含一个易于使用的专用类 **RFControl()**，它与 ESP32 RMT 外设连接，这样你就可以通过一些额外的电子组件创建一个控制射频或红外设备的 HomeSpan 设备直接从 iPhone 上的“家庭”应用或通过 Siri 进行操作。
+ESP32 内置了遥控 (RMT) 信号发生器，用于驱动 RF 或 IR 发射器。  HomeSpan 包含一个专用且易用的类 **RFControl()**，该类与 ESP32 的 RMT 外设对接，因此只需添加几种电子元件，即可创建一个能够通过 iPhone 上的“家庭”App 或 Siri 直接控制 RF 或 IR 家电的 HomeSpan 设备。
 
 ## *RFControl(int pin, boolean refClock=true)*
 
-创建此**类**的实例会初始化 RF/IR 信号发生器并指定 ESP32 *pin* 输出信号。如果驱动多个 RF/IR 发射器（每个发射器连接到不同的 *pin* ），你可以创建该类的多个实例，但须遵守片上资源限制。下面在 `start()` 方法下进一步更全面地描述可选参数 *refClock*。
+创建此 **类** 的实例会初始化 RF/IR 信号发生器，并指定输出信号的 ESP32 引脚 *pin*。  在资源允许的情况下，若驱动多个 RF/IR 发射器（分别连接到不同的 *pin*），可以创建此类的多个实例。  可选参数 *refClock* 将在下文的 `start()` 方法中详细介绍。
 
-信号被定义为一系列高电平和低电平相位，它们一起形成脉冲序列，你可以在其中指定每个高电平和低电平相位的持续时间（以时钟周期为单位 *ticks*），分别显示为 H1-H4 和 L1-L4 如下图中的：
+信号定义为一系列 HIGH 和 LOW 阶段，这些阶段共同构成脉冲序列。其中，你可以指定每个 HIGH 和 LOW 阶段的持续时间（以 *时钟节拍* 为单位），如下图中的 H1-H4 和 L1-L4 所示：  
 
-![Pulse Train](images/pulseTrain.png)
+![脉冲序列](images/pulseTrain.png)
 
-由于大多数 RF/IR 信号多次重复相同的脉冲序列，因此应延长最后一个低电平阶段的持续时间，以考虑脉冲序列重复之间的延迟。脉冲串被编码为 32 位字的顺序数组，其中每个 32 位字代表使用以下协议的单个脉冲：
+由于大多数 RF/IR 信号都会重复发送同一脉冲序列一次以上，最后一个 LOW 阶段的持续时间应延长，以计入脉冲序列重复之间的延时。  脉冲序列编码为由 32 位字构成的顺序数组，每个 32 位字使用以下协议表示一个独立脉冲：
 
-  * 位 0-14：要传输的脉冲第一部分的持续时间，以 *ticks* 表示，范围为 0-32767
-  * 位 15：指示要发送的脉冲的第一部分是高电平 (1) 还是低电平 (0)
-  * 位 16-30：要传输的脉冲第二部分的持续时间，以 *ticks* 为单位，范围为 0-32767
-  * 位 31：指示要发送的脉冲的第二部分是高电平 (1) 还是低电平 (0)
+  * 第 0-14 位：要传输的脉冲第一部分的持续时间，以 *时钟节拍* 为单位，范围为 0-32767
+  * 第 15 位：表示要传输的脉冲第一部分为 HIGH (1) 还是 LOW (0)
+  * 第 16-30 位：要传输的脉冲第二部分的持续时间，以 *时钟节拍* 为单位，范围为 0-32767
+  * 第 31 位：表示要传输的脉冲第二部分为 HIGH (1) 还是 LOW (0)
 
-HomeSpan 提供了两种简单的方法来创建、存储和传输脉冲序列。第一种方法依赖于这样一个事实：RFControl 的每个实例都维护自己的内部存储器结构来存储任意长度的脉冲序列。下面描述的函数 `clear()`、 `add()` 和 `pulse()` 允许你使用此内部存储器结构创建脉冲序列。然后使用 `start()` 函数开始传输完整的脉冲序列。当需要根据需要动态创建脉冲串时，通常使用此方法，因为每个 RFControl 实例一次只能存储一个脉冲串。
+HomeSpan 提供了两种简单的方法来创建、存储和传输脉冲序列。  第一种方法利用每个 RFControl 实例均具有自己的内部内存结构来存储任意长度的脉冲序列这一特性。  下文的 `clear()`、`add()` 和 `pulse()` 函数允许你使用此内部内存结构创建脉冲序列。  然后使用 `start()` 函数开始传输完整的脉冲序列。  由于每个 RFControl 实例同时只能存储单个脉冲序列，因此通常在需要即时创建脉冲序列时使用此方法。
 
-在第二种方法中，你可以使用上述协议在 32 位字的外部数组中创建一个或多个脉冲序列。要开始传输特定脉冲串，请使用指向包含该脉冲串的外部数组的指针引用来调用 `start()` 函数。当你想要预先计算许多不同的脉冲序列并让它们根据需要准备好传输时，通常会使用此方法。请注意，此方法要求数组存储在 RAM 中，而不是 PSRAM 中。
+采用第二种方法时，你可以使用上述协议，在由 32 位字构成的外部数组中创建一个或多个脉冲序列。  要开始传输特定的脉冲序列，请调用 `start()` 函数，并传入指向包含该脉冲序列的外部数组的指针。  此方法通常用于希望预先计算多个不同的脉冲序列并在需要时随时传输的情况。  请注意，此方法要求数组存储在 RAM 中，而非 PSRAM 中。
 
-各功能详情如下：
+各函数的详细信息如下：
 
-*  `void clear()`
+* `void clear()`
 
-   * 清除 RFControl 特定实例的脉冲串内存结构
+  * 清除特定 RFControl 实例的脉冲序列内存结构
 
-*  `void phase(uint32_t numTicks, uint8_t phase)`
+* `void phase(uint32_t numTicks, uint8_t phase)`
 
-   * 将高电平或低电平相位附加到特定 RFControl 实例的脉冲序列内存缓冲区
+  * 将 HIGH 或 LOW 阶段追加到特定 RFControl 实例的脉冲序列内存缓冲区
 
-     * *numTicks* - 脉冲相位的持续时间，以 *ticks* 为单位。允许超过 32767 个刻度的持续时间（系统自动创建每个最多 32767 个刻度的重复脉冲，直到达到指定的持续时间 *numTicks*）
+    * *numTicks* - 脉冲阶段的持续时间（以 *时钟节拍* 为单位）。  允许持续时间大于 32767 个时钟节拍（系统会自动创建持续时间均不超过 32767 个时钟节拍的重复脉冲，直到达到 *numTicks* 指定的持续时间）
     
-     * *phase* - 设置为 0 以创建低电平阶段；设置为 1（或任何非零数字）以创建高相位
+    * *phase* - 设置为 0 可创建 LOW 阶段；设置为 1（或任意非零值）可创建 HIGH 阶段
     
-    * 允许相同类型的重复阶段（例如，高电平后跟另一个高电平），并导致单个高电平或低电平阶段，其持续时间等于为每个重复阶段指定的 *numTicks* 之和（此在生成曼彻斯特编码信号时很有帮助）
+  * 允许同类型阶段重复出现（例如 HIGH 后又跟随一个 HIGH），并会产生单个 HIGH 或 LOW 阶段，持续时间等于各重复阶段指定的 *numTicks* 之和（这在生成曼彻斯特编码信号时很有用）
 
-*  `void add(uint32_t onTime, uint32_t offTime)`
+* `void add(uint32_t onTime, uint32_t offTime)`
 
-   * 将持续时间 *onTime* 后跟 *offTime* 的单个高/低脉冲附加到 RFControl 特定实例的脉冲序列。这在功能上相当于调用 `phase(onTime,HIGH);` 后跟上面定义的 `phase(offTime,LOW);`
+  * 将一个持续时间为 *onTime* 随后为 *offTime* 的 HIGH/LOW 脉冲追加到特定 RFControl 实例的脉冲序列。  这在功能上等同于调用上面定义的 `phase(onTime,HIGH);`，随后调用 `phase(offTime,LOW);`
 
-*  `void enableCarrier(uint32_t freq, float duty=0.5)`
+* `void enableCarrier(uint32_t freq, float duty=0.5)`
 
-    * 能够使用“方波”载波调制脉冲串。实际上，这仅用于红外信号（不是 RF）
+  * 启用使用“方形”载波对脉冲序列进行调制的功能。  实际应用中仅用于 IR 信号（不用于 RF）
   
-      * *freq* - 载波的频率（以 Hz 为单位）。如果 freq=0，则禁用载波
+    * *freq* - 载波频率，以 Hz 为单位。  如果 freq=0，则禁用载波
     
-      * *duty* - 载波的占空比，从 0-1. 如果未指定，默认值为 0.5
+    * *duty* - 载波占空比，范围为 0-1。  若未指定，则默认值为 0.5
 
-    * 如果指定频率和占空比的组合超出支持的配置范围，RFControl 将报告错误
+  * 如果指定的频率和占空比组合超出支持的配置范围，RFControl 将报告错误
 
-*  `void disableCarrier()`
+* `void disableCarrier()`
 
-    * 禁用载波。相当于 `enableCarrier(0);`
+  * 禁用载波。  等同于 `enableCarrier(0);`
 
-*  `void start(uint8_t _numCycles, uint8_t tickTime)`
-*  `void start(uint32_t *data, int nData, uint8_t nCycles, uint8_t tickTime)`
+* `void start(uint8_t _numCycles, uint8_t tickTime)`
+* `void start(uint32_t *data, int nData, uint8_t nCycles, uint8_t tickTime)`
 
-* 在第一个变体中，这开始传输存储在给定 RFControl 实例的内部存储器结构中的脉冲串，该实例是使用 `clear()`、 `add()`、和上面的 `phase()` 功能。在第二种变体中，这开始传输存储在包含 *nData* 32 位字的外部数组 *data* 中的脉冲串。信号将输出到实例化 RFControl 时指定的引脚上。请注意，这是一个阻塞调用 - 该方法会等到传输完成后再返回。这不会在程序操作中产生明显的延迟，因为大多数 RF/IR 脉冲序列只有几十毫秒长
- 
-   * *numCycles* - 传输脉冲串的总次数（即值 3 表示脉冲串将传输一次，然后再传输 2 次）。这是一个可选参数，如果未指定，则默认值为 1。
+ * 第一种形式开始传输存储在指定 RFControl 实例内部内存结构中的脉冲序列，该序列使用上述 `clear()`、`add()` 和 `phase()` 函数创建。  第二种形式开始传输存储在包含 *nData* 个 32 位字的外部数组 *data* 中的脉冲序列。  信号将在 RFControl 实例化时指定的引脚上输出。  请注意，这是一个阻塞调用——该方法会等待传输完成后才返回。  由于大多数 RF/IR 脉冲序列仅持续数十毫秒，这通常不会明显延迟程序运行
+
+   * *numCycles* - 传输脉冲序列的总次数（即数值为 3 表示脉冲序列将传输一次，随后再重复传输 2 次）。  这是可选参数，未指定时默认值为 1。
    
-   * *tickTime* - *tick* 的持续时间，以 ***clock units*** 为单位。这是一个可选参数，如果未指定，则默认值为 1  *clock units*。有效范围为 1-255 *clock units*，或设置为 0 表示 256 *clock units*。*clock units* 的持续时间由 *refClock* 参数（上述 RFControl 构造函数中的第二个可选参数）确定。如果 *refClock* 设置为 true（默认），RFControl 使用 ESP32 的 1MHz 参考时钟进行计时，以便每个 *clock units* 等于 1𝛍s。如果 *refClock* 设置为 false，RFControl 使用 ESP32 更快的 80MHz APB 时钟，以便每个 *clock units* 等于 0.0125𝛍s（微秒的 1/80）
+   * *tickTime* - 一个 *时钟节拍* 的持续时间，以 ***时钟单位*** 为单位。  这是可选参数，若未指定则默认值为 1 *时钟单位*。  有效范围为 1-255 个 *时钟单位*，或者设置为 0 表示 256 个 *时钟单位*。  一个 *时钟单位* 的持续时间由 *refClock* 参数确定（上述 RFControl 构造函数中的第二个可选参数）。  若 *refClock* 设置为 true（默认值），则 RFControl 使用 ESP32 的 1 MHz 参考时钟进行计时，因此每个 *时钟单位* 等于 1𝛍s。  若 *refClock* 设置为 false，则 RFControl 使用 ESP32 更快的 80 MHz APB 时钟，因此每个 *时钟单位* 等于 0.0125𝛍s（1/80 微秒） 
    
-* 为了帮助创建存储在外部 32 位字数组中的脉冲序列，RFControl 包含宏 *RF_PULSE(highTicks,lowTicks)*，它返回代表单个高/低脉冲的格式正确的 32 位值持续时间 *highTicks* 后跟 *lowTicks*。这基本上类似于 `add()` 函数。例如，以下代码片段显示了创建和传输相同 3 脉冲脉冲串的两种方法 —— 唯一的区别是一种使用 RFControl 的内部存储器结构，第二种使用外部阵列：
+* 为协助创建存储在由 32 位字构成的外部数组中的脉冲序列，RFControl 包含宏 *RF_PULSE(highTicks,lowTicks)*，它返回格式正确的 32 位值，表示持续时间为 *highTicks* 随后为 *lowTicks* 的单个 HIGH/LOW 脉冲。  此宏基本等同于 `add()` 函数。  例如，下面的代码片段展示了创建并传输同一个三脉冲序列的两种方法 --- 唯一的区别在于前者使用 RFControl 的内部内存结构，后者使用外部数组：
 
 ```C++
 
-RFControl rf(11);  // 创建 RFControl 的实例
+RFControl rf(11);  // create an instance of RFControl
 
-rf.clear();        // 清除内部存储器结构
-rf.add(100,50);    // 创建 100 个高点滴答脉冲，然后创建 50 个低点滴答脉冲
-rf.add(100,50);    // 创建第二个脉冲，先是 100 个高点滴答，然后是 50 个低点滴答
-rf.add(25,500);    // 创建第三个脉冲，先有 25 个高点滴答，然后有 500 个低点滴答
-rf.start(4,1000);  // 开始传输脉冲串；重复4个循环；一刻 = 1000𝛍s
+rf.clear();        // clear the internal memory structure
+rf.add(100,50);    // create pulse of 100 ticks HIGH followed by 50 ticks LOW
+rf.add(100,50);    // create a second pulse of 100 ticks HIGH followed by 50 ticks LOW
+rf.add(25,500);    // create a third pulse of 25 ticks HIGH followed by 500 ticks LOW
+rf.start(4,1000);  // start transmission of the pulse train; repeat for 4 cycles; one tick = 1000𝛍s 
 
-uint32_t pulseTrain[] = {RF_PULSE(100,50), RF_PULSE(100,50), RF_PULSE(25,500)};    // 在外部阵列中创建相同的脉冲序列
-rf.start(pulseTrain,3,4,1000);  // 使用相同的参数开始传输
+uint32_t pulseTrain[] = {RF_PULSE(100,50), RF_PULSE(100,50), RF_PULSE(25,500)};    // create the same pulse train in an external array
+rf.start(pulseTrain,3,4,1000);  // start transmission using the same parameters
 ```
-#### 诊断信息
+#### 诊断消息
 
-**RFControl** 类根据使用 Arduino IDE 编译草图时选择的*核心调试级别*将 *Warning \[W\]* 消息输出到串口监视器。当通道资源不足阻止创建新的 RFControl 对象时，会生成非致命警告消息。对于未能正确创建的对象，对 `start()` 方法的调用将被静默忽略。
+**RFControl** 类根据使用 Arduino IDE 编译程序时所选择的 *Core Debug Level*，向串口监视器输出 *错误 \[E\]* 消息。  当通道资源不足，无法创建新的 RFControl 对象时，将产生非致命错误消息。  对于未能正确创建的对象，调用其 `start()` 方法时将被静默忽略。
 
-#### 资源使用情况
+#### 资源使用
 
-**RFControl** 类依赖于 ESP32 的 RMT 外设来创建所需的精确脉冲序列。由于 **RFControl** 的每个实例化都会消耗一个 RMT 通道，因此您可以实例化的 **RFControl** 对象的数量（每个对象控制连接到特定引脚的单独发射器）受限于可用的 RMT 通道数量，如下所示：
+**RFControl** 类依赖 ESP32 的 RMT 外设生成所需的精确脉冲序列。  由于每个 **RFControl** 实例均占用一个 RMT 通道，因此可实例化的 **RFControl** 对象数量（每个对象控制连接到特定引脚的独立发射器）受可用 RMT 通道数量的限制，具体如下：
 
-* ESP32 - 8 通道;
-* ESP32-S2 - 4 通道;
-* ESP32-S3 - 4 通道;
-* ESP32-C3 - 2 通道;
-* ESP32-C5 - 2 通道;
-* ESP32-C6 - 2 通道;
+* ESP32 - 8 个通道；
+* ESP32-S2 - 4 个通道；
+* ESP32-S3 - 4 个通道；
+* ESP32-C3 - 2 个通道；
+* ESP32-C5 - 2 个通道；
+* ESP32-C6 - 2 个通道；
 
-请注意，**Pixel** 类也使用 ESP32 的 RMT 外围设备，因此 **Pixel** 的任何实例也将消耗 RMT 通道（例如，在 ESP32-C3 上，您可以创建两个像素、两个 RFControls，或一个像素和一个 RFControl）。
+请注意，**Pixel** 类也使用 ESP32 的 RMT 外设，因此任何 **Pixel** 实例也会占用 RMT 通道（例如，在 ESP32-C3 上可以创建两个 Pixel、两个 RFControl，或者一个 Pixel 和一个 RFControl）。
 
-## 射频控制草图示例
+## RFControl 示例程序
 
-下面是一个完整的草图，它产生两个不同的脉冲序列，信号输出链接到 ESP32 设备的内置 LED（而不是射频或红外发射器）。出于说明目的，滴答持续时间已设置为非常长的 100𝛍s，脉冲时间范围为 1000-10,000 滴答，以便在 LED 上轻松辨别各个脉冲。请注意，此示例草图也可以在 Arduino IDE 中的 [*文件→示例→HomeSpan→其他示例→远程控制*](../examples/Other%20Examples/RemoteControl/RemoteControl.ino) 下找到。
+下面是一个完整的程序，可产生两种不同的脉冲序列，信号输出连接到 ESP32 设备内置的 LED（而不是 RF 或 IR 发射器）。  为便于演示，将时钟节拍的持续时间设置为相当长的 100𝛍s，脉冲时间范围为 1000-10,000 个时钟节拍，从而可以轻松通过 LED 分辨每个独立脉冲。  请注意，此示例程序也可在 Arduino IDE 的 [*File → Examples → HomeSpan → Other Examples → RemoteControl*](../examples/Other%20Examples/RemoteControl) 中找到。
 
 ```C++
 /* HomeSpan Remote Control Example */
 
-#include "HomeSpan.h"             // 包括 HomeSpan 库
+#include "HomeSpan.h"             // include the HomeSpan library
 
 void setup() {     
  
-  Serial.begin(115200);           // 启动串口接口
+  Serial.begin(115200);           // start the Serial interface
   Serial.flush();
-  delay(1000);                    // 等待接口刷新
+  delay(1000);                    // wait for interface to flush
 
   Serial.print("\n\nHomeSpan RF Transmitter Example\n\n");
 
-  RFControl rf(13);               // 创建一个 RFControl 实例，并将信号输出到 ESP32 上的引脚 13
+  RFControl rf(13);               // create an instance of RFControl with signal output to pin 13 on the ESP32
 
-  rf.clear();                     // 清除脉冲串内存缓冲区
+  rf.clear();                     // clear the pulse train memory buffer
 
-  rf.add(5000,5000);              // 创建具有三个 5000 刻度高/低脉冲的脉冲串
+  rf.add(5000,5000);              // create a pulse train with three 5000-tick high/low pulses
   rf.add(5000,5000);
-  rf.add(5000,10000);             // 最终低谷期持续时间加倍
+  rf.add(5000,10000);             // double duration of final low period
 
   Serial.print("Starting 4 cycles of three 500 ms on pulses...");
   
-  rf.start(4,100);                // 开始传输脉冲串的 4 个周期，1 个刻度 = 100 微秒
+  rf.start(4,100);                // start transmission of 4 cycles of the pulse train with 1 tick=100 microseconds
 
   Serial.print("Done!\n");
 
@@ -140,17 +137,17 @@ void setup() {
   
   Serial.print("Starting 3 cycles of 100-1000 ms pulses...");
   
-  rf.start(3,100);                // 开始传输 3 个脉冲序列周期，1 个刻度 = 100
+  rf.start(3,100);                // start transmission of 3 cycles of the pulse train with 1 tick=100 microseconds
 
   Serial.print("Done!\n");
   
   Serial.print("\nEnd Example");
   
-} // setup() 结束
+} // end of setup()
 
 void loop(){
 
-} // loop() 结束
+} // end of loop()
 ```
 
 ---
