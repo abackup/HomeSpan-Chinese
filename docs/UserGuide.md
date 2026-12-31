@@ -72,7 +72,7 @@ HomeSpan 设备从一开始就专为 Apple HomeKit 设计，使你可以直接�
 
 请注意，HomeSpan 初次启动后，HomeSpan 状态 LED 应始终有某种活动。[^states] 如果 LED 完全熄灭（甚至不闪烁），设备很可能未供电！
 
-[^states]: 关于 HomeSpan 全部状态和状态 LED 闪烁模式的完整列表，请参阅 [HomeSpan 状态及其状态 LED](HS_STATUS.md) 页面。
+[^states]: 关于 HomeSpan 全部状态和状态 LED 闪烁模式的完整列表，请参阅 [HomeSpan 状态及其状态 LED](HS_STATUS.md) 页面
 
 ## 设备命令模式 <a name="device-command-mode"></a>
 
@@ -102,7 +102,7 @@ HomeSpan 设备从一开始就专为 Apple HomeKit 设计，使你可以直接�
 
 要将 HomeSpan 设备配置为连接至家庭 WiFi 网络，首先必须将 iPhone 直接连接到设备，以便输入 WiFi 凭据。[^credentials]   此连接通过 **HomeSpan 设置接入点**建立 - 这是 HomeSpan 专门为此目的启动的临时 WiFi 网络。
 
-[^credentials]: 当设备连接至计算机时，也可以在程序中以编程方式设置 HomeSpan 设备的 WiFi 凭据和 HomeKit 设置代码，或者通过 HomeSpan 的[命令行接口](CLI.md)在串口监视器中进行设置。  详见 [HomeSpan WiFi 和以太网连接](Networks.md)。
+[^credentials]: 当设备连接至计算机时，也可以在程序中以编程方式设置 HomeSpan 设备的 WiFi 凭据和 HomeKit 设置代码，或者通过 HomeSpan 的[命令行接口](CLI.md)在串口监视器中进行设置。  详见 [HomeSpan WiFi 和以太网连接](Networks.md)
 
 要启动 HomeSpan 设置接入点，请进入[设备命令模式](#device-command-mode)并执行操作 3。   操作 3 执行后，状态 LED 的模式将切换至快速双闪（每秒两组），确认设置接入点已启动。
 
