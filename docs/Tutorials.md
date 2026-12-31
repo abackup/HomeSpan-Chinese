@@ -82,7 +82,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 示例 14 演示如何在服务的 `loop()` 方法中使用 `setVal()` 和 `timeVal()` 方法，在“家庭”App 中创建一个模拟按钮开关的卡片。  在本示例中，按下“家庭”App 中的卡片会使其打开，令 LED 闪烁 3 次，然后关闭（就像实际按钮可能执行的操作）。
 
 ### [示例 12 - RealPushButtons](../examples/12-RealPushButtons)
-本示例介绍 HomeSpan 的一项功能，让你轻松将实体按钮连接至 ESP32 设备的任意引脚。  然后可以使用这些按钮手动控制连接至设备的任何电器，例如灯具或风扇。  在本示例中，通过单击、双击和长按的组合，使用 3 个按钮控制 LED 的开关、亮度和“收藏”设置。  每次按下按钮后，都会使用 `setVal()` 方法将事件通知发送回 HomeKit，使“家庭”App 卡片立即反映你对 LED 开关和亮度所做的手动更改。  本示例新增以下 HomeSpan API 主题：
+本示例介绍 HomeSpan 的一项功能，让你轻松将实体按钮连接至 ESP32 设备的任意引脚。  然后可以使用这些按钮手动控制连接至设备的任何电器，例如灯具或风扇。  在本示例中，通过单击、双击和长按的组合，使用 3 个按钮控制 LED 的开关、亮度和“收藏”设置。  每次按下按钮后，都会使用 `setVal()` 方法将事件通知发送回 HomeKit，使“家庭”App 卡片立即反映你对 LED 开关和亮度所做的手动更改。本示例新增以下 HomeSpan API 主题：
 
 * 使用 `SpanButton()` 在 ESP32 任意引脚上创建按钮对象
 * 在派生服务中实现虚方法 `button()`
@@ -92,7 +92,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 示例 13 并未介绍任何新的 HomeSpan 功能，而是展示了 HomeKit 的一项独特功能，可以轻松通过 HomeSpan 使用。在此前所有示例中，我们都使用 ESP32 控制本地电器 - 即直接连接至 ESP32 设备的某个器件。  然后展示了如何通过 HomeKit 的 iOS 或 macOS“家庭”App 控制设备，或者通过直接连接到 ESP32 的本地按钮控制设备。在本示例中则反其道而行之，使用连接至 ESP32 的按钮来控制任意类型的其他 HomeKit 设备。  为此，将使用 HomeKit 的无状态可编程开关服务。
 
 ### [示例 14 - LinkedServices](../examples/14-LinkedServices)
-示例 14 介绍 HAP 的关联服务概念，并通过实现多喷头淋浴系统演示其用法。  本示例新增以下 HomeSpan API 主题：
+示例 14 介绍 HAP 的关联服务概念，并通过实现多喷头淋浴系统演示其用法。本示例新增以下 HomeSpan API 主题：
 
 * 使用 `addLink()` 方法创建关联服务
 * 使用 `getLinks()` 方法获取关联服务的向量
@@ -100,7 +100,7 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 这是一个相当复杂的示例，特意采用多种编码风格，以说明 C++ 在 HomeSpan 中声明并创建对象的不同方式。
 
 ### [示例 15 - SavingStatus](../examples/15-SavingStatus)
-示例 15 通过实现两个可调光 LED，演示如何将特征的值自动保存至设备的非易失性存储（NVS）中，从而在设备断电后的启动过程中恢复这些值。   本示例新增以下 HomeSpan API 主题：
+示例 15 通过实现两个可调光 LED，演示如何将特征的值自动保存至设备的非易失性存储（NVS）中，从而在设备断电后的启动过程中恢复这些值。本示例新增以下 HomeSpan API 主题：
 
 * 通过将构造函数的第二个参数设为 `true`，通知 HomeSpan 将特征值存储到 NVS 中
 
@@ -164,7 +164,7 @@ HomeKit *未公开文档*的电视服务示例，展示如何使用不同特征�
 演示如何实现完全可编程的灯具配件中枢，使用户可直接通过设备托管的 *Web 界面*或 HomeSpan 的*命令行接口*，*动态*添加/删除最多 12 个灯具配件。  每个灯具均可配置为可调光/不可调光，并选择无颜色控制、完整 RGB 颜色控制或色温控制。  基于示例 17 中使用的许多高级技术
 
 ### [RemoteSensors](../examples/Other%20Examples/RemoteSensors)
-演示如何使用 *SpanCast* 将消息从运行轻量级程序的电池供电远程空气质量传感器发送至由墙插电源供电的空气质量监测站，后者运行实现空气质量传感器配件的完整 HomeSpan 程序。  关于 *SpanCast* 类及其所有方法的详情，请参阅 HomeSpan 的 [SpanCast 代码仓库](https://github.com/HomeSpan/SpanCast)
+演示如何使用 *SpanCast* 将消息从运行轻量级程序的电池供电远程空气质量传感器发送至由墙插电源供电的空气质量监测站，后者运行实现空气质量传感器配件的完整 HomeSpan 程序。  关于 *SpanCast* 类及其所有方法的详情，请参阅 HomeSpan 的 [SpanCast 代码仓库](https://github.com/abackup/SpanCast-Chinese)
 
 ### [FadingLED](../examples/Other%20Examples/FadingLED)
 演示 *LedPin* 类如何使用 ESP32 内置的渐变控制，在指定时间内自动使 LED 从一种亮度渐变到另一种亮度。详情参阅 [LedPin](PWM.md#pulse-width-modulation-pwm) 页面
