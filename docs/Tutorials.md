@@ -136,49 +136,49 @@ HomeSpan 会生成相当多可能有用的诊断日志消息。  从示例 7 开
 
 以下示例展示了 HomeSpan 文档不同章节引用的各种 HomeSpan 和 HomeKit 功能。  可在 Arduino IDE 的 *File → Examples → HomeSpan → Other Examples*（文件 → 示例 → HomeSpan → 其他示例）中找到这些程序
 
-### [TableLamp](../examples/Other%20Examples/TableLamp)
+### [TableLamp](../examples/Other%20Examples/TableLamp/TableLamp.ino)
 台灯配件的基本实现。用作 [HomeSpan API 概览](Overview.md) 中的教程
 
-### [RemoteControl](../examples/Other%20Examples/RemoteControl)
+### [RemoteControl](../examples/Other%20Examples/RemoteControl/RemoteControl.ino)
 一个独立的示例，展示如何使用 HomeSpan 的 *RFControl* 类生成自定义脉冲序列。  为方便演示，脉冲宽度非常长，适合输出至 LED，以便你可以“看到”脉冲序列。详情参阅 [RF/IR 信号生成](RMT.md) 页面
 
-### [ServoControl](../examples/Other%20Examples/ServoControl)
+### [ServoControl](../examples/Other%20Examples/ServoControl/ServoControl.ino)
 一种窗帘的实现，使用 HomeSpan 的 *ServoPin* 类控制叶片的水平倾斜角度。详情参阅 [ServoPin](PWM.md#servopinuint8_t-pin-double-initdegrees-uint16_t-minmicros-uint16_t-maxmicros-double-mindegrees-double-maxdegrees)
 
-### [Television](../examples/Other%20Examples/Television)
+### [Television](../examples/Other%20Examples/Television/Television.ino)
 HomeKit *未公开文档*的电视服务示例，展示如何使用不同特征控制电视电源、输入源和其他一些功能。  详情参阅 [电视服务及特征](TVServices.md) 页面
 
-### [Pixel](../examples/Other%20Examples/Pixel)
+### [Pixel](../examples/Other%20Examples/Pixel/Pixel.ino)
 演示如何使用 HomeSpan 的 *Pixel* 和 *Dot* 类来控制单线和双线可寻址 RGB/W/C LED。  详情参阅 [可寻址 RGB LED](Pixels.md) 页面
 
-### [PixelTester](../examples/Other%20Examples/PixelTester)
+### [PixelTester](../examples/Other%20Examples/PixelTester/PixelTester.ino)
 帮助确定任意 RGB/W/C LED 灯带的 *pixelType* 的程序。  详情参阅 [可寻址 RGB LED](Pixels.md) 页面
 
-### [Pixel-RGBWC](../examples/Other%20Examples/Pixel-RGBWC)
+### [Pixel-RGBWC](../examples/Other%20Examples/Pixel-RGBWC/Pixel-RGBWC.ino)
 另一个 Pixel 示例，展示如何实现 RGBWC Pixel 灯带，并在“家庭”App 中分别控制 RGB 和 WC LED
 
-### [CustomService](../examples/Other%20Examples/CustomService)
+### [CustomService](../examples/Other%20Examples/CustomService/CustomService.ino)
 演示如何在 HomeSpan 中创建自定义服务和特征，以实现可被 *Eve for HomeKit* App 识别的大气压力传感器。  详情参阅 [自定义特征和自定义服务宏](Reference.md#custom-characteristics-and-custom-services-macros)
 
-### [ProgrammableHub](../examples/Other%20Examples/ProgrammableHub)
+### [ProgrammableHub](../examples/Other%20Examples/ProgrammableHub/ProgrammableHub.ino)
 演示如何实现完全可编程的灯具配件中枢，使用户可直接通过设备托管的 *Web 界面*或 HomeSpan 的*命令行接口*，*动态*添加/删除最多 12 个灯具配件。  每个灯具均可配置为可调光/不可调光，并选择无颜色控制、完整 RGB 颜色控制或色温控制。  基于示例 17 中使用的许多高级技术
 
-### [RemoteSensors](../examples/Other%20Examples/RemoteSensors)
+### [RemoteSensors](../examples/Other%20Examples/RemoteSensors/RemoteSensors.ino)
 演示如何使用 *SpanCast* 将消息从运行轻量级程序的电池供电远程空气质量传感器发送至由墙插电源供电的空气质量监测站，后者运行实现空气质量传感器配件的完整 HomeSpan 程序。  关于 *SpanCast* 类及其所有方法的详情，请参阅 HomeSpan 的 [SpanCast ](https://github.com/abackup/SpanCast-Chinese)代码仓库
 
-### [FadingLED](../examples/Other%20Examples/FadingLED)
+### [FadingLED](../examples/Other%20Examples/FadingLED/FadingLED.ino)
 演示 *LedPin* 类如何使用 ESP32 内置的渐变控制，在指定时间内自动使 LED 从一种亮度渐变到另一种亮度。详情参阅 [LedPin](PWM.md#pulse-width-modulation-pwm) 页面
 
-### [MotorizedWindowShade](../examples/Other%20Examples/MotorizedWindowShade)
+### [MotorizedWindowShade](../examples/Other%20Examples/MotorizedWindowShade/MotorizedWindowShade.ino)
 演示如何使用 *StepperControl* 类控制步进电机。  基于示例 10 中的窗帘配件，实现电动窗帘（使用真实电机）。详情参阅 [步进电机控制](Stepper.md) 页面
 
-### [CustomNVSPartition](../examples/Other%20Examples/CustomNVSPartition)
+### [CustomNVSPartition](../examples/Other%20Examples/CustomNVSPartition/CustomNVSPartition.ino)
 演示如何通过在程序文件夹中添加 *partitions.csv* 文件，为程序创建自定义分区方案。  可用于扩大非易失性存储（NVS）分区的大小，这在创建包含许多配件、希望将其特征保存到 NVS 的 HomeSpan 设备时可能是必要的
 
-### [ExternalReference](../examples/Other%20Examples/ExternalReference)
+### [ExternalReference](../examples/Other%20Examples/ExternalReference/ExternalReference.ino)
 演示如何从服务的外部访问其特征，例如从 Arduino 主 `loop()` 中访问。  在本程序中实现示例 2 的带灯吊扇配件，并在 Arduino 主 `loop()` 中添加功能：如果其中一盏灯被打开，另一盏灯将自动关闭
 
-### [MultiThreading](../examples/Other%20Examples/MultiThreading)
+### [MultiThreading](../examples/Other%20Examples/MultiThreading/MultiThreading.ino)
 演示如何在多线程环境中使用 HomeSpan。  在本程序中，我们重新创建示例 1 的简单灯泡配件的多线程版本，但不从 Arduino 主 `loop()` 中调用 `poll()`，而是实现一段每隔 10 秒休眠一次的逻辑（不会干扰 HomeSpan！），然后根据灯泡的当前设置，自动将其开关状态从 ON 切换为 OFF，或从 OFF 切换为 ON
 
 ---
