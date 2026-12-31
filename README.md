@@ -107,7 +107,7 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
 * **解决了 Arduino-ESP32 核心 4.0.0 中因 IDF 从 5.x 迁移至 6.x 而引起的相应破坏性变更**
   * 由于 IDF 6 将 Mbed TLS 库从 3.x 升级至 4.x，不再提供通用哈希函数的访问接口，因此将对 Mbed TLS 库（包含于 IDF）中通用 SHA512 和 SHA256 哈希函数的所有调用替换为 Sodium 库中的等效函数 
   * 对 RFControl、PWM、Pixel 和触摸传感器代码进行了小幅更新，以适配 Espressif 在 IDF 6 中删除的关键结构体字段和关键宏
-    * ❗请注意：IDF 6 中删除 `SOC_TOUCH_SENSOR_NUM` 宏导致 Arduino-ESP32 4.0.0 的触摸传感器代码无法正常运行。  其他人已发现此问题，并提交了用于修复该问题的 PR (https://github.com/espressif/arduino-esp32/pull/13182)。  如果你的示例程序使用触摸传感器，请暂时使用核心 3.3.13。
+    * ❗请注意：IDF 6 中删除 `SOC_TOUCH_SENSOR_NUM` 宏导致 Arduino-ESP32 4.0.0 的触摸传感器代码无法正常运行。  其他人已发现此问题，并提交了用于修复该问题的 [PR 13182](https://github.com/espressif/arduino-esp32/pull/13182)。  如果你的示例程序使用触摸传感器，请暂时使用核心 3.3.13。
   
 * ❗**最低核心版本要求更新**
   * 请注意，HomeSpan 2.1.9 要求 Arduino-ESP32 核心 3.3.9 或更高版本
