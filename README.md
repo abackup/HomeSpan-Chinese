@@ -84,7 +84,7 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
     * 更可靠的 WiFi 同步机制
     * 更多队列管理和单设备加密设置选项
     * **最重要的是 --- 用户*无需*知道任何设备的 MAC 地址，也无需在任何示例程序中硬编码 MAC 地址！**
-  * 有关详细信息和完整文档，请参阅 HomeSpan 的 [SpanCast 代码仓库](https://github.com/HomeSpan/SpanCast)
+  * 有关详细信息和完整文档，请参阅 HomeSpan 的 [SpanCast 代码仓库]([https://github.com/HomeSpan/SpanCast](https://github.com/abackup/SpanCast-Chinese))
   * 另请参阅新的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，该示例演示如何使用 **SpanCast** 创建与 HomeKit 相连的远程模拟空气质量传感器
   * ❗请注意，**SpanPoint** 现已在 HomeSpan 中标记为**弃用**，并将在未来的版本中从库中移除。  请改用 **SpanCast**
   
