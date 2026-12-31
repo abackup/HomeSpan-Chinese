@@ -1,4 +1,4 @@
-# HomeSpan 服务与特征
+**# HomeSpan 服务与特征
 
 以下列出了 HomeSpan 支持的所有服务，以及每项服务的简要说明。  点击任意服务说明旁的箭头，即可查看该服务支持的所有特征及各特征的说明。[^1]
 
@@ -496,6 +496,6 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <tr><td><b>ServiceLabelNamespace (CD) :small_blue_diamond:</b><ul><li> 指示由 <b>ServiceLabel</b> 服务关联在一起的未命名服务在“家庭”App 中的显示方式  </li></ul></td><td align="center">uint8</td><td align="center">读</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>DOTS&nbsp(0)&nbsp;</span></li><li><span>NUMERALS&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
 </table><br>
 
----
+---**
 
 [↩️](../README.md#resources) 返回欢迎页面
