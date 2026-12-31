@@ -8,7 +8,7 @@
 
 #### 第 2 步：安装 Arduino-ESP32 Core
 
-Arduino IDE 内置编译器以及对各种 Arduino 开发板（例如 Arduino Uno 和 Arduino Nano）的支持。  但 IDE 本身并不支持 ESP32 编程。  幸运的是，该 IDE 允许下载并安装其他微控制器（包括 ESP32）的*核心支持包（Core）*，从而可以在 Arduino 环境中对其编程。  关于 Arduino-ESP32 Core 的详细说明，以及如何使用 [Arduino IDE 开发板管理器](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide) 在 Arduino IDE 内轻松安装和保持更新，请参阅 [Espressif Arduino-ESP32 GitHub 页面](https://github.com/espressif/arduino-esp32)。
+Arduino IDE 内置编译器以及对各种 Arduino 开发板（例如 Arduino Uno 和 Arduino Nano）的支持。  但 IDE 本身并不支持 ESP32 编程。  幸运的是，该 IDE 允许下载并安装其他微控制器（包括 ESP32）的*核心支持包（Core）*，从而可以在 Arduino 环境中对其编程。  关于 Arduino-ESP32 Core 的详细说明，以及如何使用 [Arduino IDE 开发板管理器](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide) 在 Arduino IDE 内轻松安装和保持更新，请参阅 [Espressif Arduino-ESP32](https://github.com/espressif/arduino-esp32) GitHub 页面。
 
 #### 第 3 步：安装 HomeSpan
 
