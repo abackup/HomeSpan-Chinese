@@ -321,7 +321,7 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 ### Doorbell (121)
 <i> 定义门铃。  可以独立使用，也可以与 <b>LockMechanism</b> 服务配合使用。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
-<tr><td><b>读ogrammableSwitchEvent (73) :small_blue_diamond:</b><ul><li> 指定按键的按压类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知+NV</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>SINGLE_PRESS&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DOUBLE_PRESS&nbsp(1)&nbsp;</span></li><li><span>LONG_PRESS&nbsp(2)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>ProgrammableSwitchEvent (73) :small_blue_diamond:</b><ul><li> 指定按键的按压类型</li></ul></td><td align="center">uint8</td><td align="center">读+通知+NV</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>SINGLE_PRESS&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>DOUBLE_PRESS&nbsp(1)&nbsp;</span></li><li><span>LONG_PRESS&nbsp(2)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>ConfiguredName (E3) </b><ul><li> 此服务的默认显示名称</li></ul></td><td align="center">string</td><td align="center">写+读+通知</td><td align="center">-</td><td align="center">-</td><td align="center">"unnamed"</td></tr>
 </table><br>
 
@@ -379,7 +379,7 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 <i> 定义灌溉系统。  关联服务：<b>Valve</b> 服务（至少需要一个）。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>Active (B0) :small_blue_diamond:</b><ul><li> 指示服务是否处于激活/开启状态</li></ul></td><td align="center">uint8</td><td align="center">写+读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>INACTIVE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>ACTIVE&nbsp(1)&nbsp;</span></li></ul></td></tr>
-<tr><td><b>读ogramMode (D1) :small_blue_diamond:</b><ul><li> 指示是否正在运行预定计划</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>NONE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>SCHEDULED&nbsp(1)&nbsp;</span></li><li><span>SCHEDULE_OVERRIDEN&nbsp(2)&nbsp;</span></li></ul></td></tr>
+<tr><td><b>ProgramMode (D1) :small_blue_diamond:</b><ul><li> 指示是否正在运行预定计划</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">2</td><td><ul><li><span>NONE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>SCHEDULED&nbsp(1)&nbsp;</span></li><li><span>SCHEDULE_OVERRIDEN&nbsp(2)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>InUse (D2) :small_blue_diamond:</b><ul><li> 服务设为激活时，指示其当前是否在使用中</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NOT_IN_USE&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>IN_USE&nbsp(1)&nbsp;</span></li></ul></td></tr>
 <tr><td><b>RemainingDuration (D4) </b><ul><li> 服务保持激活/开启状态的剩余时长（秒）</li></ul></td><td align="center">uint32</td><td align="center">读+通知</td><td align="center">0</td><td align="center">3600</td><td align="center">60</td></tr>
 <tr><td><b>StatusFault (77) </b><ul><li> 指示服务是否存在故障（仅在 Eve App 中显示，而不在“家庭”App 中显示）</li></ul></td><td align="center">uint8</td><td align="center">读+通知</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>NO_FAULT&nbsp(0)&nbsp;</span>:heavy_check_mark:</li><li><span>FAULT&nbsp(1)&nbsp;</span></li></ul></td></tr>
@@ -444,7 +444,7 @@ HomeSpan 的服务和特征均实现为 C++ 类，类名的拼写及大小写与
 
 ##  其他
 ### ServiceLabel (CC)
-<i> 通过将无法设置名称的服务（例如 <b>Stateless读ogrammableSwitch</b>）关联至本服务，定义其命名规则。  使用时，这些其他服务必须各自包含一个值唯一的 <b>ServiceLabelIndex</b> 特征。</i><br><table>
+<i> 通过将无法设置名称的服务（例如 <b>StatelessProgrammableSwitch</b>）关联至本服务，定义其命名规则。  使用时，这些其他服务必须各自包含一个值唯一的 <b>ServiceLabelIndex</b> 特征。</i><br><table>
 <tr><th>特征</th><th>格式</th><th>权限</th><th>最小值</th><th>最大值</th><th>常量/默认值</th></tr>
 <tr><td><b>ServiceLabelNamespace (CD) :small_blue_diamond:</b><ul><li> 指示由 <b>ServiceLabel</b> 服务关联在一起的未命名服务在“家庭”App 中的显示方式  </li></ul></td><td align="center">uint8</td><td align="center">读</td><td align="center">0</td><td align="center">1</td><td><ul><li><span>DOTS&nbsp(0)&nbsp;</span></li><li><span>NUMERALS&nbsp(1)&nbsp;</span>:heavy_check_mark:</li></ul></td></tr>
 </table><br>
