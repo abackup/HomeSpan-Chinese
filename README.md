@@ -18,7 +18,7 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
 |推荐分区方案 | **最小 SPIFFS（1.9MB APP，带 OTA）** | [^partition] |
 | HomeKit 家庭中枢 | **HomePod 或 Apple TV** | [^homehub] |
 
-[^8266]:HomeSpan 无法在 ESP-8266 上运行，但 HomeSpan 的配套库 [SpanCast](https://github.com/HomeSpan/SpanCast) 完全支持将 ESP-8266 设备用作 HomeSpan 的远程传感器
+[^8266]:HomeSpan 无法在 ESP-8266 上运行，但 HomeSpan 的配套库 [SpanCast](https://github.com/abackup/SpanCast-Chinese) 完全支持将 ESP-8266 设备用作 HomeSpan 的远程传感器
 
 [^fail]:当前正式发布的 HomeSpan 在低于所列最低版本的任何 Arduino-ESP32 核心中均无法编译。  不过，早期版本的 HomeSpan 可以在较早版本的核心中编译并运行。  每个发行版本对应的 [HomeSpan 分支](https://github.com/HomeSpan/HomeSpan/branches/all) 下的 README 文件均详细说明了该版本可使用的核心版本
 
@@ -84,7 +84,7 @@ HomeSpan 针对在 Arduino IDE 环境中运行的 Espressif ESP32 微控制器�
     * 更可靠的 WiFi 同步机制
     * 更多队列管理和单设备加密设置选项
     * **最重要的是 --- 用户*无需*知道任何设备的 MAC 地址，也无需在任何示例程序中硬编码 MAC 地址！**
-  * 有关详细信息和完整文档，请参阅 HomeSpan 的 [SpanCast 代码仓库]([https://github.com/HomeSpan/SpanCast](https://github.com/abackup/SpanCast-Chinese))
+  * 有关详细信息和完整文档，请参阅 HomeSpan 的 [SpanCast 代码仓库](https://github.com/abackup/SpanCast-Chinese)
   * 另请参阅新的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例，该示例演示如何使用 **SpanCast** 创建与 HomeKit 相连的远程模拟空气质量传感器
   * ❗请注意，**SpanPoint** 现已在 HomeSpan 中标记为**弃用**，并将在未来的版本中从库中移除。  请改用 **SpanCast**
   
@@ -153,7 +153,7 @@ HomeSpan 包括以下文档：
 
 专为配合 HomeSpan 使用而设计的独立库。以下链接指向各自的存储库，其中包含完整的文档和示例：
 
-* [HomeSpan SpanCast](https://github.com/HomeSpan/SpanCast) —— 利用 ESP-NOW 技术，在 ESP32 设备之间实现点对点、双向通信。另请参阅“教程”（Tutorials）页面中的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例
+* [HomeSpan SpanCast](https://github.com/abackup/SpanCast-Chinese) —— 利用 ESP-NOW 技术，在 ESP32 设备之间实现点对点、双向通信。另请参阅“教程”（Tutorials）页面中的 [RemoteSensors](docs/Tutorials.md#remotesensors) 示例
 
 # 外部资源
 
